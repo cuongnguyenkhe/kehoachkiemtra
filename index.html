@@ -700,10 +700,19 @@ function scContent(s){
 const scTime = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ")
   .replace(/(^|\s)(\d{1,2}\/\d{1,2})\)/g,"$1($2)").replace(/\s+/g," ");
 
+/* Số tuần theo lịch năm (ISO 8601): tuần bắt đầu Thứ Hai, tuần 1 là tuần có Thứ Năm đầu tiên của năm */
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const year = t.getUTCFullYear();
+  const week = Math.ceil(((t - Date.UTC(year, 0, 1)) / 864e5 + 1) / 7);
+  return { week, year };
+}
+
 function renderSC(){
   const list = $("scList"); list.innerHTML="";
-  const wk = (String(SC.title||"").normalize("NFC").match(/TU[ẦA]N\s*\d+\s*[\/.\-]\s*\d{4}/i)||[])[0];
-  $("scSubtitle").textContent = "KẾ HOẠCH SỬA CHỮA, BẢO DƯỠNG LƯỚI ĐIỆN" + (wk ? " " + wk.replace(/\s+/g," ").toUpperCase() : "");
+  const w = isoWeek(scSelectedDate() || new Date());
+  $("scSubtitle").textContent = `KẾ HOẠCH SỬA CHỮA, BẢO DƯỠNG LƯỚI ĐIỆN TUẦN ${w.week}/${w.year}`;
   if(!SC.items.length){
     list.innerHTML = `<div class="empty">Chưa có dữ liệu kế hoạch sửa chữa, bảo dưỡng lưới điện.</div>`;
     return;
