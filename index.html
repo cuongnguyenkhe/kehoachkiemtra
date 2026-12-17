@@ -130,6 +130,7 @@
   .sc-row > b{flex:0 0 150px;color:#374151}
   .sc-val.sc-note{color:#dc2626;font-weight:700}
   .sc-val{flex:1;white-space:pre-line}
+  .sc-val.sc-raw{white-space:pre-wrap}
   @media(max-width:700px){.sc-row{flex-direction:column;gap:2px}.sc-row > b{flex:none}}
 
 </style>
@@ -202,6 +203,7 @@ const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,""
 const pad = n => String(n).padStart(2,"0");
 const toISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const fmtVN = d => `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+function escRaw(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function esc(s){ return String(s).replace(/÷/g,"-").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 function setStatus(t, err){ const s=$("status"); s.textContent=t||""; s.className = err?"err":""; }
 
@@ -695,7 +697,7 @@ function scUnits(s){
 }
 /* Nội dung công việc: giữ nguyên các dòng/đoạn như trong file Word (chỉ cắt khoảng trắng thừa đầu/cuối dòng) */
 function scContent(s){
-  return String(s||"").split(/\r?\n/).map(l=>l.trim()).join("\n").replace(/^\n+|\n+$/g,"");
+  return String(s||"").replace(/\r\n?/g,"\n");
 }
 const scTime = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ")
   .replace(/(^|\s)(\d{1,2}\/\d{1,2})\)/g,"$1($2)").replace(/\s+/g," ");
@@ -744,7 +746,7 @@ function renderSC(){
       return `<div class="sc-item">
         <div class="sc-top"><span class="tag">📅 ${esc(dateLbl)}${dayBadge}</span></div>
         <div class="sc-row"><b>Phạm vi công tác:</b><div class="sc-val">${esc(tidy(it.pv)) || "–"}</div></div>
-        <div class="sc-row"><b>Nội dung công việc:</b><div class="sc-val">${esc(scContent(it.nd)) || "–"}</div></div>
+        <div class="sc-row"><b>Nội dung công việc:</b><div class="sc-val sc-raw">${escRaw(scContent(it.nd)) || "–"}</div></div>
         <div class="sc-row"><b>Thời gian cắt điện:</b><div class="sc-val">⏱ ${esc(scTime(it.tg)) || "–"}</div></div>
         <div class="sc-row"><b>Đơn vị liên quan:</b><div class="sc-val">${units}</div></div>${ghiChu ? `
         <div class="sc-row"><b>Ghi chú:</b><div class="sc-val sc-note">${esc(ghiChu)}</div></div>` : ""}
