@@ -749,7 +749,7 @@ function renderSC(){
         <div class="sc-row"><b>Thiết bị cắt điện:</b><div class="sc-val">${esc(tidy(it.tb)) || "–"}</div></div>
         <div class="sc-row"><b>Phạm vi công tác:</b><div class="sc-val">${esc(tidy(it.pv)) || "–"}</div></div>
         <div class="sc-row"><b>Nội dung công việc:</b><div class="sc-val sc-raw">${escRaw(scContent(it.nd)) || "–"}</div></div>
-        <div class="sc-row"><b>Thời gian cắt điện:</b><div class="sc-val">⏱ ${esc(scTime(it.tg)) || "–"}</div></div>
+        <div class="sc-row"><b>Thời gian cắt điện:</b><div class="sc-val">${esc(scTime(it.tg)) || "–"}</div></div>
         <div class="sc-row"><b>Đơn vị liên quan:</b><div class="sc-val">${units}</div></div>${ghiChu ? `
         <div class="sc-row"><b>Ghi chú:</b><div class="sc-val sc-note">${esc(ghiChu)}</div></div>` : ""}
       </div>`;
