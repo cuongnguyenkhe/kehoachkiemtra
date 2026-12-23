@@ -92,6 +92,7 @@
   .kq-item .kq-time{font-size:12.5px;color:#374151;font-weight:700}
   .kq-item .kq-unit{font-size:12.5px;color:#374151}
   .kq-item .kq-unit em{font-style:normal;font-weight:700}
+  .kq-item .kq-donvi{flex-basis:100%}
   .kq-item .kq-content{white-space:pre-line;font-size:13px;line-height:1.5}
   .kq-item .kq-meta{margin-top:5px;font-size:12.5px;color:#4b5563}
   .kq-item .kq-meta span{display:inline-block;margin-right:12px}
@@ -503,7 +504,7 @@ function renderKQ(){
       const list = byTeam[tm].map(it=>{
         const time = it.plan ? it.plan.replace(/\s*\n\s*/g," ") : "";
         return `<div class="kq-item">
-          <div class="kq-top">${it.loc?`<span class="tag">${esc(it.loc.replace(/\s*\n\s*/g," "))}</span>`:""}${time?`<span class="kq-time">⏱ ${esc(time)}</span>`:""}${it.unit?`<span class="kq-unit">👥 <em>Đơn vị công tác:</em> ${esc(flat(it.unit))}</span>`:""}</div>
+          <div class="kq-top">${it.loc?`<span class="tag">${esc(it.loc.replace(/\s*\n\s*/g," "))}</span>`:""}${time?`<span class="kq-unit"><em>Thời gian kế hoạch:</em> ${esc(time)}</span>`:""}${it.unit?`<span class="kq-unit kq-donvi">👥 <em>Đơn vị công tác:</em> ${esc(flat(it.unit))}</span>`:""}</div>
           <div class="kq-content">${esc(tidy(it.content))}</div>
         </div>`;
       }).join("");
