@@ -743,7 +743,7 @@ function renderSC(){
       const dateLbl = n>1 ? `${fmtDM(it.s)} → ${fmtDM(it.e)}` : fmtDM(it.s);
       const dayBadge = n>1 ? ` <span class="sc-in${k===n||k===1?" last":""}">· ${k===1?"Bắt đầu":k===n?"Ngày cuối":"Đã làm"} ${k}/${n} ngày</span>` : "";
       const ghiChu = tidy(it.gc);
-      const units = scUnits(it.dv).map(u=>`<span class="tag">${esc(u)}</span>`).join("") || "–";
+      const units = esc(scUnits(it.dv).join(", ")) || "–";
       return `<div class="sc-item">
         <div class="sc-top"><span class="tag">📅 ${esc(dateLbl)}${dayBadge}</span></div>
         <div class="sc-row"><b>Thiết bị cắt điện:</b><div class="sc-val">${esc(tidy(it.tb)) || "–"}</div></div>
