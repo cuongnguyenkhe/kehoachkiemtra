@@ -505,7 +505,7 @@ function renderKQ(){
       const list = byTeam[tm].map(it=>{
         const time = it.plan ? it.plan.replace(/\s*\n\s*/g," ") : "";
         return `<div class="kq-item">
-          <div class="kq-top">${it.loc?`<span class="tag">${esc(it.loc.replace(/\s*\n\s*/g," "))}</span>`:""}${time?`<span class="kq-unit kq-donvi">⏱ <em>Thời gian kế hoạch:</em> ${esc(time)}</span>`:""}${it.unit?`<span class="kq-unit kq-donvi">👥 <em>Đơn vị công tác:</em> ${esc(flat(it.unit))}</span>`:""}</div>
+          <div class="kq-top">${it.loc?`<span class="tag">${esc(it.loc.replace(/\s*\n\s*/g," "))}</span>`:""}${time?`<span class="kq-unit kq-donvi">⏱ <em>Thời gian kế hoạch:</em> ${esc(hFmt(time))}</span>`:""}${it.unit?`<span class="kq-unit kq-donvi">👥 <em>Đơn vị công tác:</em> ${esc(flat(it.unit))}</span>`:""}</div>
           <div class="kq-label">📋 Nội dung công tác:</div>
           <div class="kq-content">${esc(tidy(it.content))}</div>
         </div>`;
@@ -714,6 +714,8 @@ function scDedup(s){
     seen.add(k); return true;
   }).join("\n");
 }
+/* Giờ viết dạng 07h30 thay cho 07:30 */
+const hFmt = s => String(s||"").replace(/(\d{1,2})\s*:\s*(\d{2})(?::\d{2})?/g,"$1h$2");
 const scTime = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ")
   .replace(/(^|\s)(\d{1,2}\/\d{1,2})\)/g,"$1($2)").replace(/\s+/g," ");
 
@@ -771,7 +773,7 @@ function renderSC(){
         <div class="sc-row"><b>⚡ Thiết bị cắt điện:</b><div class="sc-val">${esc(tidy(it.tb)) || "–"}</div></div>
         <div class="sc-row"><b>📍 Phạm vi công tác:</b><div class="sc-val">${esc(tidy(it.pv)) || "–"}</div></div>
         <div class="sc-row"><b>📋 Nội dung công việc:</b><div class="sc-val sc-raw">${escRaw(scDedup(it.nd)) || "–"}</div></div>
-        <div class="sc-row"><b>⏱ Thời gian cắt điện:</b><div class="sc-val">${esc(scTime(it.tg)) || "–"}</div></div>
+        <div class="sc-row"><b>⏱ Thời gian cắt điện:</b><div class="sc-val">${esc(hFmt(scTime(it.tg))) || "–"}</div></div>
         <div class="sc-row"><b>👥 Đơn vị liên quan:</b><div class="sc-val">${units}</div></div>${ghiChu ? `
         <div class="sc-row"><b>📝 Ghi chú:</b><div class="sc-val sc-note">${esc(ghiChu)}</div></div>` : ""}
       </div>`;
