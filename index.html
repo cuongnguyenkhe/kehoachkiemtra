@@ -748,6 +748,14 @@ function renderSC(){
       .map((x,i)=>({x,i,k:Math.round((d-isoToDate(x.s))/864e5)+1}))
       .sort((a,b)=>a.k-b.k || a.i-b.i)   /* mới bắt đầu lên trên, đã làm nhiều ngày xuống dưới */
       .map(o=>o.x);
+    /* Khung trùng Nội dung công việc với khung phía trên thì ẩn hẳn (khung không có nội dung: chỉ ẩn khi giống hệt) */
+    const same = v => String(v||"").normalize("NFC").replace(/\s+/g," ").trim().toLowerCase();
+    const cards = new Set();
+    for(let i=0;i<items.length;i++){
+      const x=items[i];
+      const id = same(scDedup(x.nd)) || [x.s,x.e,x.tb,x.pv,x.tg,x.dv,x.gc].map(same).join("|");
+      if(cards.has(id)) items.splice(i--,1); else cards.add(id);
+    }
     count = items.length;
     head = `Công tác sửa chữa, bảo dưỡng ngày ${fmtDMY(d)}:`;
     badge = iso===toISO(new Date()) ? '<span class="today">HÔM NAY</span>' : "";
