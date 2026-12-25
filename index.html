@@ -703,24 +703,16 @@ function scUnits(s){
 function scContent(s){
   return String(s||"").replace(/\r\n?/g,"\n");
 }
-/* Bỏ dữ liệu trùng trong Nội dung công việc. Mỗi "đoạn" bắt đầu bằng dòng tiêu đề (kết thúc bằng ":") hoặc dòng gạch ngăn:
-   chỉ bỏ dòng lặp trong cùng một đoạn, hoặc cả đoạn lặp y hệt (để không mất việc giống nhau của các thiết bị khác nhau) */
+/* Nội dung công việc: dòng trùng nhau (kể cả nằm dưới các tiêu đề khác nhau) chỉ lấy 1 lần.
+   Bỏ qua khác biệt về khoảng trắng, chữ hoa/thường, gạch đầu dòng, số thứ tự, dấu câu cuối dòng */
 function scDedup(s){
-  const key = l => l.normalize("NFC").replace(/\s+/g," ").trim().replace(/^[-–•+*]\s*/,"").replace(/[\s.;,]+$/,"").toLowerCase();
-  const blocks=[[]];
-  scContent(s).split("\n").forEach(l=>{
-    if(/:\s*$/.test(l) || /^\s*[-–—_=]{3,}\s*$/.test(l)) blocks.push([]);
-    blocks[blocks.length-1].push(l);
-  });
-  const seenBlock=new Set();
-  return blocks.map(b=>{
-    const seen=new Set();
-    const lines=b.filter(l=>{ const k=key(l); if(!k || /^[-–—_=]+$/.test(k)) return true; if(seen.has(k)) return false; seen.add(k); return true; });
-    const id=lines.map(key).filter(Boolean).join("\n");
-    if(id && seenBlock.has(id)) return "";
-    seenBlock.add(id);
-    return lines.join("\n");
-  }).filter(Boolean).join("\n");
+  const seen=new Set();
+  return scContent(s).split("\n").filter(l=>{
+    const k = l.normalize("NFC").replace(/\s+/g," ").trim().replace(/^(?:[-–•+*]|\d{1,2}[.)](?=\s)|[a-zđ]\))\s*/i,"").replace(/[\s.;,]+$/,"").toLowerCase();
+    if(!k || /^[-–—_=]+$/.test(k)) return true;   /* giữ dòng trống, dòng gạch ngăn */
+    if(seen.has(k)) return false;
+    seen.add(k); return true;
+  }).join("\n");
 }
 const scTime = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ")
   .replace(/(^|\s)(\d{1,2}\/\d{1,2})\)/g,"$1($2)").replace(/\s+/g," ");
