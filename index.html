@@ -703,6 +703,25 @@ function scUnits(s){
 function scContent(s){
   return String(s||"").replace(/\r\n?/g,"\n");
 }
+/* Bỏ dữ liệu trùng trong Nội dung công việc. Mỗi "đoạn" bắt đầu bằng dòng tiêu đề (kết thúc bằng ":") hoặc dòng gạch ngăn:
+   chỉ bỏ dòng lặp trong cùng một đoạn, hoặc cả đoạn lặp y hệt (để không mất việc giống nhau của các thiết bị khác nhau) */
+function scDedup(s){
+  const key = l => l.normalize("NFC").replace(/\s+/g," ").trim().replace(/^[-–•+*]\s*/,"").replace(/[\s.;,]+$/,"").toLowerCase();
+  const blocks=[[]];
+  scContent(s).split("\n").forEach(l=>{
+    if(/:\s*$/.test(l) || /^\s*[-–—_=]{3,}\s*$/.test(l)) blocks.push([]);
+    blocks[blocks.length-1].push(l);
+  });
+  const seenBlock=new Set();
+  return blocks.map(b=>{
+    const seen=new Set();
+    const lines=b.filter(l=>{ const k=key(l); if(!k || /^[-–—_=]+$/.test(k)) return true; if(seen.has(k)) return false; seen.add(k); return true; });
+    const id=lines.map(key).filter(Boolean).join("\n");
+    if(id && seenBlock.has(id)) return "";
+    seenBlock.add(id);
+    return lines.join("\n");
+  }).filter(Boolean).join("\n");
+}
 const scTime = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ")
   .replace(/(^|\s)(\d{1,2}\/\d{1,2})\)/g,"$1($2)").replace(/\s+/g," ");
 
@@ -751,7 +770,7 @@ function renderSC(){
         <div class="sc-top"><span class="tag">📅 ${esc(dateLbl)}${dayBadge}</span></div>
         <div class="sc-row"><b>⚡ Thiết bị cắt điện:</b><div class="sc-val">${esc(tidy(it.tb)) || "–"}</div></div>
         <div class="sc-row"><b>📍 Phạm vi công tác:</b><div class="sc-val">${esc(tidy(it.pv)) || "–"}</div></div>
-        <div class="sc-row"><b>📋 Nội dung công việc:</b><div class="sc-val sc-raw">${escRaw(scContent(it.nd)) || "–"}</div></div>
+        <div class="sc-row"><b>📋 Nội dung công việc:</b><div class="sc-val sc-raw">${escRaw(scDedup(it.nd)) || "–"}</div></div>
         <div class="sc-row"><b>⏱ Thời gian cắt điện:</b><div class="sc-val">${esc(scTime(it.tg)) || "–"}</div></div>
         <div class="sc-row"><b>👥 Đơn vị liên quan:</b><div class="sc-val">${units}</div></div>${ghiChu ? `
         <div class="sc-row"><b>📝 Ghi chú:</b><div class="sc-val sc-note">${esc(ghiChu)}</div></div>` : ""}
