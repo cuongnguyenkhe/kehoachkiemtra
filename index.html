@@ -376,7 +376,7 @@ function render(){
   const idx = selectedIndex();
   const d = selectedDate();
   const isToday = d && toISO(d)===toISO(new Date());
-  $("subtitle").innerHTML = `KẾ HOẠCH KIỂM TRA TBA 110/220KV THÁNG ${DATA.month}/${DATA.year}`;
+  $("subtitle").innerHTML = `KẾ HOẠCH KIỂM TRA TBA 110/220KV THÁNG ${d ? d.getMonth()+1 : DATA.month}/${d ? d.getFullYear() : DATA.year}`;
 
   const fmtNgay = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
   $("resultTitle").innerHTML = d
