@@ -328,9 +328,9 @@ async function loadFromGoogle(){
   const g = p.gid ? `&gid=${p.gid}` : "";
   const base = `https://docs.google.com/spreadsheets/d/${p.id}`;
   const strategies = [
+    ["export CSV",  () => tryFetchCSV(`${base}/export?format=csv${g}&_=${Date.now()}`)],
     ["gviz JSONP",  () => jsonpLoad(`${base}/gviz/tq?headers=0${g}`)],
-    ["gviz CSV",    () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)],
-    ["export CSV",  () => tryFetchCSV(`${base}/export?format=csv${g}`)]
+    ["gviz CSV",    () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)]
   ];
   const errs=[];
   const periodJob = loadPeriod(base, g);
@@ -559,9 +559,9 @@ async function loadKQ(){
   const g = p.gid ? `&gid=${p.gid}` : "";
   const base = `https://docs.google.com/spreadsheets/d/${p.id}`;
   const strategies = [
+    ["export CSV", () => tryFetchCSV(`${base}/export?format=csv${g}&_=${Date.now()}`)],
     ["gviz JSONP", () => jsonpLoad(`${base}/gviz/tq?headers=0${g}`, true)],
-    ["gviz CSV",   () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)],
-    ["export CSV", () => tryFetchCSV(`${base}/export?format=csv${g}`)]
+    ["gviz CSV",   () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)]
   ];
   const errs=[];
   for(const [name,fn] of strategies){
@@ -867,10 +867,10 @@ $("scDate").value = toISO(new Date());
 renderSC();
 loadSC();
 /* ================= TỰ CẬP NHẬT DỮ LIỆU ================= */
-const REFRESH_MS = 5*60*1000;   /* 5 phút tải lại một lần */
+const REFRESH_MS = 60*1000;   /* 1 phút tải lại một lần */
 let lastRefresh = Date.now(), refreshing = false;
 async function refreshAll(){
-  if(refreshing || Date.now()-lastRefresh < 15000) return;   /* tránh tải dồn dập */
+  if(refreshing || Date.now()-lastRefresh < 5000) return;   /* tránh tải dồn dập */
   refreshing = true; lastRefresh = Date.now();
   try{ await Promise.allSettled([loadFromGoogle(), loadKQ(), loadSC()]); }
   finally{ refreshing = false; }
