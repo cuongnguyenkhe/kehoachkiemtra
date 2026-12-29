@@ -306,6 +306,20 @@ function jsonpLoad(url, fmt){
   });
 }
 
+/* Đọc "Tháng .. năm ...." từ từng dòng tiêu đề riêng lẻ.
+   Lý do: khi đọc cả bảng, Google (gviz) bỏ mất chữ nằm trong cột chủ yếu là số. */
+function findPeriod(rows){
+  for(const r of rows){
+    const m = norm(r.join(" ")).replace(/\s+/g," ").match(/thang ?(\d{1,2}) ?(?:nam|\/|-) ?(\d{4})/);
+    if(m && +m[1]>=1 && +m[1]<=12) return { month:+m[1], year:+m[2] };
+  }
+  return null;
+}
+async function loadPeriod(base, g){
+  const reads = [1,2,3,4,5,6,7,8].map(n => jsonpLoad(`${base}/gviz/tq?headers=0${g}&range=A${n}:AZ${n}`, true).catch(()=>[]));
+  return findPeriod((await Promise.all(reads)).flat());
+}
+
 async function loadFromGoogle(){
   const p = parseSheetUrl(DEFAULT_URL);
   if(!p){ setStatus("Link không hợp lệ. Hãy dán link Google Sheet dạng https://docs.google.com/spreadsheets/d/…", true); return; }
@@ -319,11 +333,18 @@ async function loadFromGoogle(){
     ["export CSV",  () => tryFetchCSV(`${base}/export?format=csv${g}`)]
   ];
   const errs=[];
+  const periodJob = loadPeriod(base, g);
   for(const [name,fn] of strategies){
     try{
       const rows = await fn();
       const d = buildData(rows);
-      if(d.tba.length){ DATA = d; setStatus(""); autoDate(); render(); return; }
+      const period = (await periodJob) || findPeriod(rows.slice(0,12));
+      if(d.tba.length){
+        if(period) Object.assign(d, period);
+        DATA = d; autoDate(); render();
+        setStatus(period ? "" : `Không đọc được dòng "Tháng … năm …" trong sheet, đang tạm coi là tháng ${d.month}/${d.year}.`, !period);
+        return;
+      }
       errs.push(`${name}: đọc được ${rows.length} dòng nhưng không thấy dòng Tháng/Ngày/Đêm`);
     }catch(e){ errs.push(`${name}: ${e.message}`); }
   }
