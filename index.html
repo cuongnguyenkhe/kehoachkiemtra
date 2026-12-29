@@ -135,6 +135,9 @@
   .sc-val.sc-raw{white-space:pre-wrap}
   @media(max-width:700px){.sc-row{flex-direction:column;gap:2px}.sc-row > b{flex:none}}
 
+  /* Tiêu đề đỏ: bấm để mở file nguồn ở tab mới */
+  a.title-link{text-decoration:none;cursor:pointer}
+  a.title-link:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -149,7 +152,7 @@
   <section class="block">
     <div class="sc-bar">
       <div class="sc-spacer"></div>
-      <div class="resultTitle" id="subtitle" style="justify-content:center;text-align:center"></div>
+      <div class="resultTitle" style="justify-content:center;text-align:center"><a id="subtitle" class="title-link" href="https://docs.google.com/spreadsheets/d/1l1X8PcWLT0mXODl8CagJtGFLemQkuQq_/edit?gid=1786392608#gid=1786392608" target="_blank" rel="noopener noreferrer" title="Mở Google Sheet ở tab mới"></a></div>
       <div class="sc-search">
         <label for="dateInput" class="sc-lbl">CHỌN NGÀY</label>
         <input type="date" id="dateInput">
@@ -168,7 +171,7 @@
   <section class="block">
     <div class="sc-bar">
       <div class="sc-spacer"></div>
-      <div class="resultTitle" id="scSubtitle">PHƯƠNG THỨC</div>
+      <div class="resultTitle" style="justify-content:center;text-align:center"><a id="scSubtitle" class="title-link" href="https://docs.google.com/document/d/14ShtpJA1QJXZlq49R1E-snf5UsQ4lsZ2l1tuzQmDeCc/edit" target="_blank" rel="noopener noreferrer" title="Mở Google Docs ở tab mới">PHƯƠNG THỨC</a></div>
       <div class="sc-search">
         <label for="scDate" class="sc-lbl">CHỌN NGÀY</label>
         <input type="date" id="scDate" title="Chọn ngày">
@@ -180,7 +183,7 @@
 
   <!-- ===== Vùng 2: kết quả công tác ===== -->
   <section class="block">
-    <div class="resultTitle" id="kqSubtitle" style="justify-content:center;text-align:center;background:#fff;padding:14px 24px;border-radius:8px"></div>
+    <div class="resultTitle" style="justify-content:center;text-align:center;background:#fff;padding:14px 24px;border-radius:8px"><a id="kqSubtitle" class="title-link" href="https://docs.google.com/spreadsheets/d/1a7Nzd5QxLmxMDtqEhTDbhu3uq7s6l9gT-NNiM7XwDgY/edit?gid=1602564886#gid=1602564886" target="_blank" rel="noopener noreferrer" title="Mở Google Sheet ở tab mới"></a></div>
     <div class="block-head">
       <span class="desc" id="kqStatus">Đang tải…</span>
     </div>
