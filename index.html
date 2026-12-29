@@ -323,7 +323,7 @@ async function loadFromGoogle(){
     try{
       const rows = await fn();
       const d = buildData(rows);
-      if(d.tba.length){ DATA = d; setStatus(""); render(); return; }
+      if(d.tba.length){ DATA = d; setStatus(""); autoDate(); render(); return; }
       errs.push(`${name}: đọc được ${rows.length} dòng nhưng không thấy dòng Tháng/Ngày/Đêm`);
     }catch(e){ errs.push(`${name}: ${e.message}`); }
   }
@@ -340,6 +340,15 @@ function selectedIndex(){
   const first = new Date(DATA.year, DATA.month-1, 1);
   const idx = Math.round((sel-first)/864e5);
   return (idx>=0 && idx<DAYS) ? idx : -1;
+}
+
+/* Nếu người dùng chưa tự chọn ngày: lấy hôm nay, hoặc ngày 01 của tháng trong sheet khi hôm nay nằm ngoài tháng đó */
+let userPickedDate = false;
+function autoDate(){
+  if(userPickedDate) return;
+  const now = new Date();
+  const inSheet = now.getFullYear()===DATA.year && now.getMonth()+1===DATA.month;
+  $("dateInput").value = toISO(inSheet ? now : new Date(DATA.year, DATA.month-1, 1));
 }
 
 function render(){
@@ -368,7 +377,7 @@ function render(){
     const box=document.createElement("div"); box.className="sbox "+k;
     let body="";
     if(idx<0){
-      body = `<div class="empty">Ngày đã chọn nằm ngoài phạm vi kế hoạch trong sheet, hoặc chưa chọn ngày.</div>`;
+      body = `<div class="empty">Sheet hiện chỉ có kế hoạch tháng ${DATA.month}/${DATA.year}. Hãy chọn ngày trong tháng này.</div>`;
     } else {
       const teams=Object.keys(sum[k]).sort((a,b)=>a.localeCompare(b,"vi",{numeric:true}));
       body = teams.length
@@ -381,7 +390,7 @@ function render(){
 }
 
 $("dateInput").value = toISO(new Date());
-$("dateInput").onchange = render;
+$("dateInput").onchange = ()=>{ userPickedDate = true; render(); };
 
 loadFromGoogle();
 
@@ -813,6 +822,7 @@ async function loadSC(){
       const xml = await readDocxXml(await fetchDocx(url));
       const r = scParse(docxToRows(xml), new Date().getFullYear());
       if(!r.items.length) throw new Error("không thấy bảng kế hoạch (cần các cột: Ngày, TT, Phạm vi công tác, Thời gian cắt điện, Đơn vị liên quan)");
+      if(name!=="Google Docs" && SC.file==="Google Docs") throw new Error("giữ dữ liệu Google Docs của lần tải trước");
       SC = { title:r.title, file:name, items:r.items };
       renderSC(); scStatusOk();
       if(r.skipped) setScStatus(`Bỏ qua ${r.skipped} dòng không có ngày`);
@@ -821,7 +831,8 @@ async function loadSC(){
       return;
     }catch(err){ errs.push(name+": "+err.message); }
   }
-  SC = { title:"", file:"", items:[] }; renderSC();
+  if(SC.items.length){ setScStatus("Chưa cập nhật được, đang hiện dữ liệu của lần tải trước.\n"+errs.join("\n"), true); return; }
+  renderSC();
   setScStatus("Không đọc được kế hoạch.\n"+errs.join("\n")+"\nKiểm tra file Google Docs đã chia sẻ \"Bất kỳ ai có đường liên kết\" chưa. Nếu trình duyệt chặn (CORS), cần tải qua máy chủ localhost.", true);
 }
 function scSelectedDate(){
@@ -834,6 +845,17 @@ $("scDate").value = toISO(new Date());
 
 renderSC();
 loadSC();
+/* ================= TỰ CẬP NHẬT DỮ LIỆU ================= */
+const REFRESH_MS = 5*60*1000;   /* 5 phút tải lại một lần */
+let lastRefresh = Date.now(), refreshing = false;
+async function refreshAll(){
+  if(refreshing || Date.now()-lastRefresh < 15000) return;   /* tránh tải dồn dập */
+  refreshing = true; lastRefresh = Date.now();
+  try{ await Promise.allSettled([loadFromGoogle(), loadKQ(), loadSC()]); }
+  finally{ refreshing = false; }
+}
+setInterval(()=>{ if(!document.hidden) refreshAll(); }, REFRESH_MS);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshAll(); });
 </script>
 </body>
 </html>
