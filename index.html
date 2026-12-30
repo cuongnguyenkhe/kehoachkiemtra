@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KẾ HOẠCH KIỂM TRA THÁNG</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#3a6ff7; --card:#ffffff; --text:#1f2937; --muted:#9aa3b5; --line:#e5e8f0;
+    --thang:#3a6ff7; --ngay:#3a6ff7; --dem:#3a6ff7; --accent:#3a6ff7; --accent-ink:#ffffff;
+    --head:#000000; --head2:#000000; --shadow:0 4px 14px rgba(40,60,120,.08);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  #page{zoom:.9}  /* thu nhỏ toàn bộ cỡ chữ & khung ~10% (đổi 0.9 để chỉnh) */
+  body{margin:0;padding:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#3569fb 0%,#4f7dfb 55%,#6f93fb 100%);background-color:#4f7dfb;color:var(--text);font-size:14px;line-height:1.45}
+
+  /* ===== Header ===== */
+  header{background:transparent;color:#fff;padding:22px 24px;max-width:none;margin:0;border:0;border-radius:0}
+  .headwrap{max-width:1300px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+  .headwrap .unit{font-family:"Times New Roman",Times,serif;margin:0 0 4px;font-size:24px;line-height:1.35;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff}
+  header h1{margin:0;font-size:28px;font-weight:800;letter-spacing:.2px;color:var(--text)}
+  header p{margin:4px 0 0;opacity:1;font-size:16px;font-weight:700;color:var(--text)}
+  @media(max-width:700px){ header h1{font-size:22px} .headwrap .unit{font-size:18px} }
+
+  #subtitle{background:transparent;padding:0;border:0}
+  #subtitle,#kqSubtitle{color:#dc2626;font-weight:700;font-size:16px;font-family:Arial,Helvetica,sans-serif}
+
+  /* ===== Control bar (sticky) ===== */
+  .controlbar{position:static;background:#fff;width:100%;border-bottom:1px solid var(--line);border-radius:8px}
+  .controlbar-inner{max-width:none;margin:0;padding:12px 24px;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+  .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text);font-weight:600;text-transform:uppercase;letter-spacing:.3px}
+  .field.grow{flex:1;min-width:260px}
+  input,select,button{font-family:Arial,Helvetica,sans-serif;font-size:inherit;font-weight:inherit;line-height:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+  input[readonly]{background:#f1f3f8;color:#6b7280;cursor:not-allowed}
+  input[type="date"]{color-scheme:light}
+  input[type="date"]::-webkit-calendar-picker-indicator{
+    cursor:pointer;opacity:1;filter:none;width:16px;height:16px;padding:0;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233a6ff7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><rect x='3' y='5' width='18' height='16' rx='2'/><path d='M3 10h18M8 3v4M16 3v4'/></svg>") center/16px 16px no-repeat;
+  }
+  button{cursor:pointer;font-weight:600;transition:filter .15s}
+  button:hover{filter:brightness(0.97)}
+  button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  button.ghost{background:transparent}
+  #status{font-size:12.5px;font-weight:400;text-transform:none;letter-spacing:normal;color:var(--muted)}
+  #status.err{color:#dc2626;white-space:pre-line}
+
+  main{max-width:none;width:100%;margin:0;padding:18px 24px 40px;display:flex;flex-direction:column;gap:26px;background:#f5f6fa;border-radius:0;min-height:calc(100vh - 90px)}
+
+  /* ===== Section shell ===== */
+  section.block{display:flex;flex-direction:column;gap:12px}
+  .block-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .block-head h2{margin:0;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .block-head .desc{color:var(--muted);font-size:12.5px;margin-left:2px}
+  .block-head .spacer{flex:1}
+  a.openlink{color:var(--accent);text-decoration:none;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:4px}
+  a.openlink:hover{text-decoration:underline}
+
+  /* ===== Result title / today badge ===== */
+  .resultTitle{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .resultTitle .today{background:#ef4444;color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+
+  /* ===== Summary cards ===== */
+  .summary{display:flex;flex-direction:column;gap:14px}
+  .sbox{background:#ffffff;color:#1f2937;border:1px solid #eef0f6;border-radius:14px;border-top-width:4px;padding:16px;box-shadow:var(--shadow)}
+  .sbox.thang{border-top-color:var(--thang)} .sbox.ngay{border-top-color:var(--ngay)} .sbox.dem{border-top-color:var(--dem)}
+  .sbox h3{margin:0 0 10px;font-size:14.5px;font-weight:700;display:flex;justify-content:flex-start;align-items:center;gap:8px;color:#000000}
+  .sbox.thang h3{color:var(--thang)} .sbox.ngay h3{color:var(--ngay)} .sbox.dem h3{color:var(--dem)}
+  .sbox .cnt{font-size:inherit;font-weight:700;color:#dc2626}
+  .team-line{margin:8px 0;line-height:1.6}
+  .team-line b{color:#16a34a;font-size:inherit;font-weight:700;display:block;margin-bottom:3px}
+  .team-line b .tba-cnt{color:#dc2626}
+  .tag{display:inline-block;background:#eef3ff;color:#1f2937;border:1px solid #d6e0ff;border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0;font-size:12.5px;font-weight:700}
+  .empty{color:var(--muted);font-style:italic;font-size:13px}
+
+  /* ===== Vùng 2: Kết quả công tác (xếp theo hàng dọc) ===== */
+  .kqlist{display:flex;flex-direction:column;gap:14px}
+  .kqbox{background:#fff;border:1px solid #eef0f6;border-top:4px solid var(--c,#3a6ff7);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+  .kqbox.c1,.kqbox.c2,.kqbox.c3,.kqbox.c4{--c:#3a6ff7}
+  .kqbox > h3{margin:0 0 10px;font-size:14.5px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--c)}
+  .kqbox > h3 .cnt{color:#dc2626}
+  .kq-team{margin:12px 0 0}
+  .kq-team > b{display:block;color:#16a34a;font-weight:700;margin-bottom:6px}
+  .kq-team > b .tba-cnt{color:#dc2626}
+  .kq-item{border:1px solid var(--line);border-left:3px solid var(--c,#3a6ff7);border-radius:8px;padding:8px 10px;margin:6px 0;background:#fafbff}
+  .kq-item .kq-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+  .kq-item .kq-time{font-size:12.5px;color:#374151;font-weight:700}
+  .kq-item .kq-unit{font-size:12.5px;color:#374151}
+  .kq-item .kq-unit em{font-style:normal;font-weight:700}
+  .kq-item .kq-donvi{flex-basis:100%}
+  .kq-item .kq-label{font-size:12.5px;font-weight:700;color:#374151}
+  .kq-item .kq-content{white-space:pre-line;font-size:13px;line-height:1.5}
+  .kq-item .kq-meta{margin-top:5px;font-size:12.5px;color:#4b5563}
+  .kq-item .kq-meta span{display:inline-block;margin-right:12px}
+  .kq-item .kq-meta em{font-style:normal;font-weight:700;color:#374151}
+
+  @media(max-width:700px){
+    body{padding:0}
+    header{padding:16px}
+    .controlbar-inner{padding:10px 16px}
+    main{padding:14px 16px 30px}
+  }
+
+
+
+  /* ===== Vùng 3: Kế hoạch sửa chữa, bảo dưỡng (đọc từ file Word) ===== */
+  .kqbox > h3 .today{background:#ef4444;color:#fff;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.3px}
+  /* Khung bao quanh kết quả TBA (giống module sửa chữa, bảo dưỡng) */
+  .kqbox.tbaframe .block-head{margin-bottom:10px}
+  .kqbox.tbaframe .block-head h2{font-size:14.5px;color:var(--c)}
+  .kqbox.tbaframe .sbox{background:#fafbff;border:1px solid var(--line);border-left:3px solid var(--bc,#3a6ff7);border-radius:8px;padding:10px 12px;box-shadow:none}
+  .kqbox.tbaframe .sbox.thang{--bc:var(--thang)} .kqbox.tbaframe .sbox.ngay{--bc:var(--ngay)} .kqbox.tbaframe .sbox.dem{--bc:var(--dem)}
+  .kqbox.c5{--c:#3a6ff7}
+  .sc-bar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;padding:14px 24px;border-radius:8px}
+  .sc-search button{white-space:nowrap}
+  .sc-lbl{font-size:12px;font-weight:600;color:var(--text);text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+  .sc-search{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .sc-spacer{display:none}
+  
+  #scSubtitle{justify-content:center;text-align:center;color:#dc2626;font-weight:700;font-size:16px;font-family:Arial,Helvetica,sans-serif}
+  .sc-item{border:1px solid var(--line);border-left:3px solid var(--c,#3a6ff7);border-radius:8px;padding:10px 12px;margin:8px 0;background:#fafbff}
+  .sc-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+  .sc-day{font-size:12px;font-weight:700;color:#1d4ed8;background:#eef3ff;border:1px solid #d6e0ff;border-radius:999px;padding:2px 9px}
+  .sc-in{color:#1d4ed8} .sc-in.last{color:#ff1f1f;font-weight:700}
+  .sc-day.last{color:#b91c1c;background:#fef2f2;border-color:#fecaca}
+  .sc-row{display:flex;gap:8px;margin:4px 0;font-size:13px;line-height:1.5}
+  .sc-row > b{flex:0 0 175px;color:#374151}
+  .sc-val.sc-note{color:#dc2626;font-weight:700}
+  .sc-val{flex:1;white-space:pre-line}
+  .sc-val.sc-raw{white-space:pre-wrap}
+  @media(max-width:700px){.sc-row{flex-direction:column;gap:2px}.sc-row > b{flex:none}}
+
+  /* Tiêu đề đỏ: bấm để mở file nguồn ở tab mới */
+  a.title-link{text-decoration:none;cursor:pointer}
+  a.title-link:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div id="page">
+<header>
+  <div class="headwrap">
+    <div class="unit">ĐỘI GIÁM SÁT VẬN HÀNH<br>TRUNG TÂM GIÁM SÁT</div>
+  </div>
+</header>
+
+<main>
+  <section class="block">
+    <div class="sc-bar">
+      <div class="sc-spacer"></div>
+      <div class="resultTitle" style="justify-content:center;text-align:center"><a id="subtitle" class="title-link" href="https://docs.google.com/spreadsheets/d/1l1X8PcWLT0mXODl8CagJtGFLemQkuQq_/edit?gid=1786392608#gid=1786392608" target="_blank" rel="noopener noreferrer" title="Mở Google Sheet ở tab mới"></a></div>
+      <div class="sc-search">
+        <label for="dateInput" class="sc-lbl">CHỌN NGÀY</label>
+        <input type="date" id="dateInput">
+      </div>
+    </div>
+    <div class="kqbox c1 tbaframe">
+      <div class="block-head">
+        <h2 class="resultTitle" id="resultTitle"></h2>
+        <span class="desc" id="status">Đang tải…</span>
+      </div>
+      <div class="summary" id="summary"></div>
+    </div>
+  </section>
+
+  <!-- ===== Vùng 3: kế hoạch sửa chữa, bảo dưỡng (file Word) ===== -->
+  <section class="block">
+    <div class="sc-bar">
+      <div class="sc-spacer"></div>
+      <div class="resultTitle" style="justify-content:center;text-align:center"><a id="scSubtitle" class="title-link" href="https://docs.google.com/document/d/14ShtpJA1QJXZlq49R1E-snf5UsQ4lsZ2l1tuzQmDeCc/edit" target="_blank" rel="noopener noreferrer" title="Mở Google Docs ở tab mới"></a></div>
+      <div class="sc-search">
+        <label for="scDate" class="sc-lbl">CHỌN NGÀY</label>
+        <input type="date" id="scDate" title="Chọn ngày">
+      </div>
+    </div>
+    <div class="block-head"><span class="desc" id="scStatus"></span></div>
+    <div class="kqlist" id="scList"></div>
+  </section>
+
+  <!-- ===== Vùng 2: kết quả công tác ===== -->
+  <section class="block">
+    <div class="resultTitle" style="justify-content:center;text-align:center;background:#fff;padding:14px 24px;border-radius:8px"><a id="kqSubtitle" class="title-link" href="https://docs.google.com/spreadsheets/d/1a7Nzd5QxLmxMDtqEhTDbhu3uq7s6l9gT-NNiM7XwDgY/edit?gid=1602564886#gid=1602564886" target="_blank" rel="noopener noreferrer" title="Mở Google Sheet ở tab mới"></a></div>
+    <div class="block-head">
+      <span class="desc" id="kqStatus">Đang tải…</span>
+    </div>
+    <div class="kqlist" id="kqList"></div>
+  </section>
+
+</main>
+
+</div><!-- /#page -->
+
+<script>
+const $ = id => document.getElementById(id);
+const DEFAULT_URL = "https://docs.google.com/spreadsheets/d/1l1X8PcWLT0mXODl8CagJtGFLemQkuQq_/edit?gid=1786392608#gid=1786392608";
+const KEY = { thang:"thang", ngay:"ngay", dem:"dem" };
+const LABEL = { thang:"Kiểm tra THÁNG", ngay:"Kiểm tra NGÀY", dem:"Kiểm tra ĐÊM" };
+const WD = ["CN","T2","T3","T4","T5","T6","T7"];
+
+let DATA = { tba: [], month: 11, year: 2026 };
+let DAYS = 31, FIRST_DAY_COL = 3;
+
+const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").trim().toLowerCase();
+const pad = n => String(n).padStart(2,"0");
+const toISO = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fmtVN = d => `${WD[d.getDay()]}, ${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+function escRaw(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function esc(s){ return String(s).replace(/÷/g,"-").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function setStatus(t, err){ const s=$("status"); s.textContent=t||""; s.className = err?"err":""; }
+
+function parseSheetUrl(u){
+  const m = String(u).match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]+)/);
+  if(!m) return null;
+  const g = String(u).match(/[#?&]gid=(\d+)/);
+  return { id:m[1], gid:g?g[1]:null };
+}
+
+function parseCSV(text){
+  const rows=[]; let row=[], cur="", q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){cur+='"';i++;} else q=false; }
+      else cur+=c;
+    } else {
+      if(c==='"') q=true;
+      else if(c===','){ row.push(cur); cur=""; }
+      else if(c==='\n'){ row.push(cur); rows.push(row); row=[]; cur=""; }
+      else if(c!=='\r') cur+=c;
+    }
+  }
+  if(cur!==""||row.length){ row.push(cur); rows.push(row); }
+  return rows;
+}
+
+/* Tự nhận diện vị trí cột Đội / TBA / Tháng-Ngày-Đêm / các cột ngày */
+function buildData(rows){
+  const now=new Date(); let month=now.getMonth()+1, year=now.getFullYear();
+  for(let i=0;i<Math.min(rows.length,12);i++){
+    for(const c of rows[i]){
+      const m = String(c??"").match(/(\d{1,2})\s*n[aă]m\s*(\d{4})/i);
+      if(m){ month=+m[1]; year=+m[2]; }
+    }
+  }
+  const cnt={};
+  rows.forEach(r=>r.forEach((c,i)=>{ if(norm(c) in KEY) cnt[i]=(cnt[i]||0)+1; }));
+  let labCol=-1, best=0;
+  for(const k in cnt) if(cnt[k]>best){ best=cnt[k]; labCol=+k; }
+  if(labCol<0) return { tba:[], month, year };
+  const bCol=labCol-1, aCol=labCol-2;
+  let firstCol=labCol+1, n=31;
+  for(const r of rows.slice(0,40)){
+    const cols=[]; r.forEach((c,i)=>{ if(i>labCol && /^\d{1,2}$/.test(String(c??"").trim())) cols.push(i); });
+    if(cols.length>=25){ firstCol=cols[0]; n=Math.min(cols.length,31); break; }
+  }
+  DAYS=n; FIRST_DAY_COL=firstCol;
+  const tba=[]; let team="", cur=null;
+  for(const r of rows){
+    const lab = norm(r[labCol]);
+    if(!(lab in KEY)) continue;
+    const a = aCol>=0 ? String(r[aCol]??"").trim() : "";
+    const b = bCol>=0 ? String(r[bCol]??"").trim() : "";
+    if(a && /\d/.test(a)) team = a;
+    if(b){
+      cur = { team, name:b, thang:Array(DAYS).fill(false), ngay:Array(DAYS).fill(false), dem:Array(DAYS).fill(false) };
+      tba.push(cur);
+    }
+    if(!cur) continue;
+    for(let i=0;i<DAYS;i++){
+      cur[KEY[lab]][i] = String(r[FIRST_DAY_COL+i]??"").trim() !== "";
+    }
+  }
+  return { tba, month, year };
+}
+
+async function tryFetchCSV(url){
+  const res = await fetch(url, { cache:"no-store" });
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  const t = await res.text();
+  if(/^\s*<(!doctype|html)/i.test(t)) throw new Error("Google trả về trang đăng nhập (sheet chưa chia sẻ công khai?)");
+  return parseCSV(t);
+}
+
+function jsonpLoad(url, fmt){
+  return new Promise((resolve,reject)=>{
+    const cb="__gv"+Date.now()+Math.floor(Math.random()*1e4);
+    const s=document.createElement("script");
+    const cleanup=()=>{ clearTimeout(t); delete window[cb]; s.remove(); };
+    const t=setTimeout(()=>{ cleanup(); reject(new Error("quá thời gian chờ")); },20000);
+    window[cb]=obj=>{
+      cleanup();
+      if(!obj || obj.status==="error"){
+        const e=obj&&obj.errors&&obj.errors[0];
+        reject(new Error((e&&(e.detailed_message||e.message))||"Google báo lỗi")); return;
+      }
+      resolve(obj.table.rows.map(r=>(r.c||[]).map(c=> c ? (fmt ? (c.f ?? (c.v!=null ? String(c.v) : "")) : (c.v!=null ? String(c.v) : (c.f??""))) : "")));
+    };
+    s.onload=()=>{ if(window[cb]){ cleanup(); reject(new Error("Google trả về trang đăng nhập (sheet chưa chia sẻ công khai?)")); } };
+    s.onerror=()=>{ cleanup(); reject(new Error("không kết nối được tới Google (mạng bị chặn?)")); };
+    s.src=url+"&tqx=out:json;responseHandler:"+cb;
+    document.head.appendChild(s);
+  });
+}
+
+/* Đọc "Tháng .. năm ...." từ từng dòng tiêu đề riêng lẻ.
+   Lý do: khi đọc cả bảng, Google (gviz) bỏ mất chữ nằm trong cột chủ yếu là số. */
+function findPeriod(rows){
+  for(const r of rows){
+    const m = norm(r.join(" ")).replace(/\s+/g," ").match(/thang ?(\d{1,2}) ?(?:nam|\/|-) ?(\d{4})/);
+    if(m && +m[1]>=1 && +m[1]<=12) return { month:+m[1], year:+m[2] };
+  }
+  return null;
+}
+async function loadPeriod(base, g){
+  const reads = [1,2,3,4,5,6,7,8].map(n => jsonpLoad(`${base}/gviz/tq?headers=0${g}&range=A${n}:AZ${n}`, true).catch(()=>[]));
+  return findPeriod((await Promise.all(reads)).flat());
+}
+
+async function loadFromGoogle(){
+  const p = parseSheetUrl(DEFAULT_URL);
+  if(!p){ setStatus("Link không hợp lệ. Hãy dán link Google Sheet dạng https://docs.google.com/spreadsheets/d/…", true); return; }
+
+  setStatus("Đang tải từ Google Sheet…");
+  const g = p.gid ? `&gid=${p.gid}` : "";
+  const base = `https://docs.google.com/spreadsheets/d/${p.id}`;
+  const strategies = [
+    ["export CSV",  () => tryFetchCSV(`${base}/export?format=csv${g}&_=${Date.now()}`)],
+    ["gviz JSONP",  () => jsonpLoad(`${base}/gviz/tq?headers=0${g}`)],
+    ["gviz CSV",    () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)]
+  ];
+  const errs=[];
+  const periodJob = loadPeriod(base, g);
+  for(const [name,fn] of strategies){
+    try{
+      const rows = await fn();
+      const d = buildData(rows);
+      const period = (await periodJob) || findPeriod(rows.slice(0,12));
+      if(d.tba.length){
+        if(period) Object.assign(d, period);
+        DATA = d; autoDate(); render();
+        setStatus(period ? "" : `Không đọc được dòng "Tháng … năm …" trong sheet, đang tạm coi là tháng ${d.month}/${d.year}.`, !period);
+        return;
+      }
+      errs.push(`${name}: đọc được ${rows.length} dòng nhưng không thấy dòng Tháng/Ngày/Đêm`);
+    }catch(e){ errs.push(`${name}: ${e.message}`); }
+  }
+  setStatus("Không đọc được Google Sheet. Chi tiết:\n"+errs.join("\n")+"\n\nHãy kiểm tra: (1) sheet đã chia sẻ \"Bất kỳ ai có đường liên kết – Người xem\"; (2) mở file HTML này bằng Chrome/Edge trực tiếp (không xem trước trong ứng dụng).", true);
+}
+
+function selectedDate(){
+  const v = $("dateInput").value; if(!v) return null;
+  const [y,m,d] = v.split("-").map(Number);
+  return new Date(y,m-1,d);
+}
+function selectedIndex(){
+  const sel = selectedDate(); if(!sel) return -1;
+  const first = new Date(DATA.year, DATA.month-1, 1);
+  const idx = Math.round((sel-first)/864e5);
+  return (idx>=0 && idx<DAYS) ? idx : -1;
+}
+
+/* Nếu người dùng chưa tự chọn ngày: lấy hôm nay, hoặc ngày 01 của tháng trong sheet khi hôm nay nằm ngoài tháng đó */
+let userPickedDate = false;
+function autoDate(){
+  if(userPickedDate) return;
+  const now = new Date();
+  const inSheet = now.getFullYear()===DATA.year && now.getMonth()+1===DATA.month;
+  $("dateInput").value = toISO(inSheet ? now : new Date(DATA.year, DATA.month-1, 1));
+}
+
+function render(){
+  const idx = selectedIndex();
+  const d = selectedDate();
+  const isToday = d && toISO(d)===toISO(new Date());
+  $("subtitle").innerHTML = `KẾ HOẠCH KIỂM TRA TBA 110/220KV THÁNG ${d ? d.getMonth()+1 : DATA.month}/${d ? d.getFullYear() : DATA.year}`;
+
+  const fmtNgay = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+  $("resultTitle").innerHTML = d
+    ? `Kế hoạch kiểm tra TBA 110/220kV ngày ${fmtNgay(d)} ${isToday?'<span class="today">HÔM NAY</span>':''}`
+    : "Chọn một ngày để lọc";
+
+  const sum = { thang:{}, ngay:{}, dem:{} };
+  if(idx>=0){
+    for(const t of DATA.tba){
+      for(const k of ["thang","ngay","dem"]){
+        if(t[k][idx]) (sum[k][t.team] ??= []).push(t.name);
+      }
+    }
+  }
+  const count = k => Object.values(sum[k]).reduce((a,b)=>a+b.length,0);
+
+  const sm = $("summary"); sm.innerHTML="";
+  for(const k of ["thang","ngay","dem"]){
+    const box=document.createElement("div"); box.className="sbox "+k;
+    let body="";
+    if(idx<0){
+      body = `<div class="empty">Sheet hiện chỉ có kế hoạch tháng ${DATA.month}/${DATA.year}. Hãy chọn ngày trong tháng này.</div>`;
+    } else {
+      const teams=Object.keys(sum[k]).sort((a,b)=>a.localeCompare(b,"vi",{numeric:true}));
+      body = teams.length
+        ? teams.map(tm=>`<div class="team-line"><b>Đội ${tm}: <span class="tba-cnt">${sum[k][tm].length} TBA</span></b>${sum[k][tm].map(n=>`<span class="tag">${esc(n)}</span>`).join("")}</div>`).join("")
+        : `<div class="empty">Không có TBA nào.</div>`;
+    }
+    box.innerHTML = `<h3>${LABEL[k]}:<span class="cnt">${idx<0?"–":count(k)} TBA</span></h3>${body}`;
+    sm.appendChild(box);
+  }
+}
+
+$("dateInput").value = toISO(new Date());
+$("dateInput").onchange = ()=>{ userPickedDate = true; render(); };
+
+loadFromGoogle();
+
+/* ================= VÙNG 2: KẾT QUẢ CÔNG TÁC (sheet KHSX) ================= */
+const KQ_DEFAULT_URL = "https://docs.google.com/spreadsheets/d/1a7Nzd5QxLmxMDtqEhTDbhu3uq7s6l9gT-NNiM7XwDgY/edit?gid=1602564886#gid=1602564886";
+const KQ_GROUPS = [
+  { key:"tba_ngay", cls:"c1", title:"Công tác trong ngày TBA" },
+  { key:"tba_dai",  cls:"c2", title:"Công tác dài ngày TBA" },
+  { key:"dz_ngay",  cls:"c3", title:"Công tác trong ngày đường dây" },
+  { key:"dz_dai",   cls:"c4", title:"Công tác dài ngày đường dây" }
+];
+let KQ = { title:"", groups:{} };
+
+function setKqStatus(t, err){ const s=$("kqStatus"); s.textContent=t||""; s.className = "desc" + (err?" err":""); if(err){ s.style.color="#dc2626"; s.style.whiteSpace="pre-line"; } else { s.style.color=""; s.style.whiteSpace=""; } }
+
+function parseKQ(rows){
+  const out = { title:"", groups:{} };
+  KQ_GROUPS.forEach(g=>out.groups[g.key]=[]);
+
+  /* Nhận diện cột theo dòng tiêu đề bảng */
+  const col = {};
+  for(let i=0;i<Math.min(rows.length,25);i++){
+    const r = rows[i].map(norm);
+    if(r.some(c=>c.startsWith("dia diem"))){
+      r.forEach((c,j)=>{
+        if(c==="ngay" && col.ngay==null) col.ngay=j;
+        else if(c.startsWith("dia diem")) col.dd=j;
+        else if(c.startsWith("noi dung")) col.nd=j;
+        else if(c.startsWith("nguoi thuc hien")) col.nth=j;
+        else if(c.startsWith("don vi")) col.dv=j;
+        else if(c.startsWith("ghi chu")) col.gc=j;
+      });
+      for(let k=i;k<=i+2 && k<rows.length;k++){
+        rows[k].map(norm).forEach((c,j)=>{
+          if(c==="ke hoach") col.kh=j;
+          else if(c==="bat dau") col.bd=j;
+          else if(c==="ket thuc") col.kt=j;
+        });
+      }
+      break;
+    }
+  }
+  const have = col.dd!=null && col.nd!=null;
+  const get = (r,j)=> (j!=null ? String(r[j]??"").trim() : "");
+
+  let team="", section="", cat="";
+  for(const r of rows){
+    const cells = r.map(c=>String(c??"").trim());
+    const nonEmpty = cells.filter(Boolean);
+    if(!nonEmpty.length) continue;
+    const text = norm(nonEmpty.join(" ")).replace(/\s+/g," ");
+    if(!out.title && /(ket qua|ke hoach) van hanh luoi dien/.test(text)) out.title = nonEmpty.join(" ");
+
+    let m;
+    if((m = text.match(/^([ivx]+)\s+(doi\b.*)$/))){
+      team = nonEmpty.join(" ").replace(/^[IVXivx]+\s+/,"").replace(/\s*:?\s*\(.*$/,"").trim();
+      section=""; cat=""; continue;
+    }
+    if(/^[a-d]\s+phan\s+tram/.test(text)){ section="tba"; cat=""; continue; }
+    if(/^[a-d]\s+phan\s+duong\s+day/.test(text)){ section="dz"; cat=""; continue; }
+    if(/^\d+\s+cong tac\b/.test(text)){
+      cat = /cong tac trong ngay/.test(text) ? "ngay" : /cong tac dai ngay/.test(text) ? "dai" : "";
+      continue;
+    }
+    /* dòng công tác: cứ có nội dung ở cột "Nội dung công tác" là tính 1 công tác (không cần STT dạng 1.1, 2.10 ...) */
+    const ndText = have ? get(r,col.nd) : "";
+    const hasContent = ndText !== "" && !/^noi dung/.test(norm(ndText));
+    const isStt = /^\d+\.\d+$/.test(nonEmpty[0]);
+    if((hasContent || (!have && isStt)) && section && cat){
+      let it;
+      if(have){
+        it = { date:get(r,col.ngay), loc:get(r,col.dd), content:get(r,col.nd), who:get(r,col.nth), unit:get(r,col.dv),
+               plan:get(r,col.kh), start:get(r,col.bd), end:get(r,col.kt), note:get(r,col.gc) };
+      } else {
+        const v = nonEmpty.slice(1);
+        it = { date:v[0]||"", loc:v[1]||"", content:v[2]||"", who:"", unit:"", plan:"", start:"", end:"", note:v.slice(3).join(" ") };
+      }
+      /* Chỉ lấy công tác có nội dung ở cột "Nội dung công tác" */
+      if(!String(it.content||"").trim()) continue;
+      it.team = team || "(Chưa rõ đội)";
+      out.groups[section+"_"+cat].push(it);
+    }
+  }
+  return out;
+}
+
+/* Nối các dòng bị ngắt cứng trong ô Google Sheet; chỉ xuống dòng ở gạch đầu dòng / dòng ngăn cách */
+function tidy(s){
+  const out=[];
+  String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).forEach(l=>{
+    const isSep = /^[-–—_=\s]{3,}$/.test(l);
+    const isBullet = /^['‘’]?\s*[-–•+*]\s*\S/.test(l) && !isSep;
+    if(!out.length || isSep || isBullet || /^[-–—_=\s]{3,}$/.test(out[out.length-1])) out.push(l);
+    else out[out.length-1] += " " + l;
+  });
+  return out.join("\n");
+}
+const flat = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(", ");
+
+const fixKQTitle = t => String(t||"").replace(/÷/g,"-").normalize("NFC").replace(/K[ẾE]T\s*QU[ẢA]/i,"KẾ HOẠCH");
+function renderKQ(){
+  $("kqSubtitle").textContent = fixKQTitle(KQ.title) || "KẾ HOẠCH VẬN HÀNH LƯỚI ĐIỆN";
+  /* Ngày lấy từ tiêu đề sheet (hoặc ngày của công tác đầu tiên) */
+  let kqDate = (KQ.title.match(/\d{1,2}\s*\/\s*\d{1,2}(?:\s*\/\s*\d{4})?/)||[])[0] || "";
+  if(!kqDate){
+    for(const g of KQ_GROUPS){ const it=(KQ.groups[g.key]||[])[0]; if(it && /\d{1,2}\s*\/\s*\d{1,2}/.test(it.date)){ kqDate=it.date.trim(); break; } }
+  }
+  kqDate = kqDate.replace(/\s+/g,"");
+  if(kqDate && !/\/\d{4}$/.test(kqDate)) kqDate += "/" + (DATA.year || new Date().getFullYear());
+  /* Tiêu đề sheet: hiện đủ ngày/tháng/năm */
+  if(kqDate){
+    const base = fixKQTitle(KQ.title) || "KẾ HOẠCH VẬN HÀNH LƯỚI ĐIỆN NGÀY";
+    $("kqSubtitle").textContent = /\d{1,2}\s*\/\s*\d{1,2}(?:\s*\/\s*\d{4})?/.test(base)
+      ? base.replace(/\d{1,2}\s*\/\s*\d{1,2}(?:\s*\/\s*\d{4})?/, kqDate)
+      : base.replace(/\s*$/," ") + kqDate;
+  }
+  const wrap = $("kqList"); wrap.innerHTML="";
+  for(const g of KQ_GROUPS){
+    const items = KQ.groups[g.key] || [];
+    const byTeam = {};
+    items.forEach(it=>(byTeam[it.team] ??= []).push(it));
+    const teams = Object.keys(byTeam).sort((a,b)=>a.localeCompare(b,"vi",{numeric:true}));
+    const body = teams.length ? teams.map(tm=>{
+      const list = byTeam[tm].map(it=>{
+        const time = it.plan ? it.plan.replace(/\s*\n\s*/g," ") : "";
+        return `<div class="kq-item">
+          <div class="kq-top">${it.loc?`<span class="tag">${esc(it.loc.replace(/\s*\n\s*/g," "))}</span>`:""}${time?`<span class="kq-unit kq-donvi">⏱ <em>Thời gian kế hoạch:</em> ${esc(hFmt(time))}</span>`:""}${it.unit?`<span class="kq-unit kq-donvi">👥 <em>Đơn vị công tác:</em> ${esc(flat(it.unit))}</span>`:""}</div>
+          <div class="kq-label">📋 Nội dung công tác:</div>
+          <div class="kq-content">${esc(tidy(it.content))}</div>
+        </div>`;
+      }).join("");
+      return `<div class="kq-team"><b>${esc(tm)}: <span class="tba-cnt">${byTeam[tm].length} công tác</span></b>${list}</div>`;
+    }).join("") : `<div class="empty">Không có công tác nào.</div>`;
+    const box = document.createElement("div");
+    box.className = "kqbox "+g.cls;
+    box.innerHTML = `<h3>${g.title}:<span class="cnt">${items.length} công tác</span></h3>${body}`;
+    wrap.appendChild(box);
+  }
+}
+
+async function loadKQ(){
+  const p = parseSheetUrl(KQ_DEFAULT_URL);
+  if(!p){ setKqStatus("Link không hợp lệ. Hãy dán link Google Sheet dạng https://docs.google.com/spreadsheets/d/…", true); return; }
+  setKqStatus("Đang tải từ Google Sheet…");
+  const g = p.gid ? `&gid=${p.gid}` : "";
+  const base = `https://docs.google.com/spreadsheets/d/${p.id}`;
+  const strategies = [
+    ["export CSV", () => tryFetchCSV(`${base}/export?format=csv${g}&_=${Date.now()}`)],
+    ["gviz JSONP", () => jsonpLoad(`${base}/gviz/tq?headers=0${g}`, true)],
+    ["gviz CSV",   () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)]
+  ];
+  const errs=[];
+  for(const [name,fn] of strategies){
+    try{
+      const rows = await fn();
+      const d = parseKQ(rows);
+      const total = KQ_GROUPS.reduce((a,g)=>a+d.groups[g.key].length,0);
+      /* sheet hợp lệ nếu nhận diện được cấu trúc (kể cả khi 4 nhóm đều 0 công tác) */
+      if(total>0 || d.title){
+        KQ = d;
+        setKqStatus("");
+        renderKQ(); return;
+      }
+      errs.push(`${name}: đọc được ${rows.length} dòng nhưng không nhận diện được các mục công tác`);
+    }catch(e){ errs.push(`${name}: ${e.message}`); }
+  }
+  setKqStatus("Không đọc được Google Sheet. Chi tiết:\n"+errs.join("\n")+"\n\nHãy kiểm tra: (1) sheet đã chia sẻ \"Bất kỳ ai có đường liên kết – Người xem\"; (2) mở file HTML này bằng Chrome/Edge trực tiếp.", true);
+}
+
+renderKQ();
+loadKQ();
+
+
+/* ================= VÙNG 3: KẾ HOẠCH SỬA CHỮA, BẢO DƯỠNG (đọc phuongthuc.docx) ================= */
+const W_NS = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+let SC = { title:"", file:"", items:[] };
+
+function setScStatus(t, err){ const s=$("scStatus"); s.textContent=t||""; s.style.color = err ? "#dc2626" : ""; s.style.whiteSpace = err ? "pre-line" : ""; }
+
+/* Đọc word/document.xml trong file .docx (zip) – không cần thư viện ngoài */
+async function readDocxXml(buf){
+  const u8 = new Uint8Array(buf), dv = new DataView(buf);
+  let e = -1;
+  for(let i=u8.length-22; i>=Math.max(0,u8.length-65557); i--){ if(dv.getUint32(i,true)===0x06054b50){ e=i; break; } }
+  if(e<0) throw new Error("File không phải là file Word (.docx) hợp lệ");
+  const cnt = dv.getUint16(e+10,true); let p = dv.getUint32(e+16,true);
+  for(let k=0;k<cnt;k++){
+    if(dv.getUint32(p,true)!==0x02014b50) break;
+    const method=dv.getUint16(p+10,true), csize=dv.getUint32(p+20,true);
+    const nlen=dv.getUint16(p+28,true), xlen=dv.getUint16(p+30,true), clen=dv.getUint16(p+32,true), lho=dv.getUint32(p+42,true);
+    const name = new TextDecoder().decode(u8.subarray(p+46,p+46+nlen));
+    if(name==="word/document.xml"){
+      const start = lho + 30 + dv.getUint16(lho+26,true) + dv.getUint16(lho+28,true);
+      const data = u8.subarray(start, start+csize);
+      if(method===0) return new TextDecoder().decode(data);
+      if(method===8){
+        if(typeof DecompressionStream==="undefined") throw new Error("Trình duyệt quá cũ, hãy dùng Chrome/Edge bản mới");
+        const out = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer();
+        return new TextDecoder().decode(out);
+      }
+      throw new Error("Kiểu nén của file Word không được hỗ trợ");
+    }
+    p += 46 + nlen + xlen + clen;
+  }
+  throw new Error("Không tìm thấy nội dung văn bản trong file Word");
+}
+
+function wParaText(p){
+  let s="";
+  const walk = n => { for(const c of n.childNodes){
+    if(c.nodeType!==1) continue;
+    const ln=c.localName;
+    if(ln==="t") s+=c.textContent;
+    else if(ln==="tab") s+=" ";
+    else if(ln==="br"||ln==="cr") s+="\n";
+    else walk(c);
+  } };
+  walk(p); return s;
+}
+
+/* XML -> { paras:[...], tables:[ [ [ô,ô,...], ... ], ... ] } */
+function docxToRows(xml){
+  const doc = new DOMParser().parseFromString(xml,"application/xml");
+  if(doc.getElementsByTagName("parsererror").length) throw new Error("Không đọc được nội dung file Word");
+  const body = doc.getElementsByTagNameNS(W_NS,"body")[0];
+  if(!body) throw new Error("Không đọc được nội dung file Word");
+  const paras=[], tables=[];
+  for(const n of body.children){
+    if(n.localName==="p") paras.push(wParaText(n).replace(/\s+/g," ").trim());
+    else if(n.localName==="tbl"){
+      const rows=[];
+      for(const tr of n.children){
+        if(tr.localName!=="tr") continue;
+        const cells=[];
+        for(const tc of tr.children){
+          if(tc.localName!=="tc") continue;
+          const lines=[];
+          for(const p of tc.children) if(p.localName==="p") lines.push(wParaText(p));
+          cells.push(lines.join("\n"));
+          const gs = tc.getElementsByTagNameNS(W_NS,"gridSpan")[0];
+          const span = gs ? (+gs.getAttributeNS(W_NS,"val")||1) : 1;
+          for(let i=1;i<span;i++) cells.push("");
+        }
+        rows.push(cells);
+      }
+      tables.push(rows);
+    }
+  }
+  return { paras, tables };
+}
+
+/* Bảng -> danh sách công tác; mỗi công tác có khoảng ngày s..e (ISO) */
+function scParse({paras, tables}, fallbackYear){
+  const normAll = norm(paras.join(" "));
+  let year = +((normAll.match(/tuan\s*\d+\s*[\/.\-]\s*(\d{4})/)||normAll.match(/nam\s*(\d{4})/)||[])[1]) || fallbackYear;
+  let title="";
+  for(const p of paras){
+    const n = norm(p);
+    if(n.includes("sua chua") && n.includes("tuan")){
+      title = p.normalize("NFC").replace(/^\s*V[ềe]\s+vi[ệe]c\s+/i,"").trim().toUpperCase(); break;
+    }
+  }
+  const def = { ngay:0, tt:1, tb:2, pv:3, tg:4, nd:7, dv:8, gc:9 };
+  let col = null;
+  const items=[]; let last=null;
+  for(const tb of tables) for(const row of tb){
+    const h = row.map(x=>norm(x).replace(/\s+/g," "));
+    if(h.includes("tt") && h.includes("ngay")){
+      col = {
+        ngay:h.indexOf("ngay"), tt:h.indexOf("tt"),
+        tb:h.findIndex(x=>x.startsWith("thiet bi")),
+        pv:h.findIndex(x=>x.startsWith("pham vi cong tac")),
+        tg:h.findIndex(x=>x.startsWith("thoi gian") && x.includes("cat dien")),
+        nd:h.findIndex(x=>x.startsWith("noi dung")),
+        dv:h.findIndex(x=>x.startsWith("don vi")),
+        gc:h.findIndex(x=>x.startsWith("ghi chu"))
+      };
+      for(const k in col) if(col[k]<0) col[k]=def[k];
+      continue;
+    }
+    const c = col || def;
+    const g = k => String(row[c[k]]??"");
+    const tt = (g("tt").match(/^\s*(\d+)/)||[])[1];
+    if(tt){
+      last = { tt:+tt, dateRaw:g("ngay"), tb:g("tb"), pv:g("pv"), tg:g("tg"), nd:g("nd"), dv:g("dv"), gc:g("gc") };
+      items.push(last);
+    } else if(last && row.some(x=>String(x).trim())){
+      /* hàng nối tiếp do bảng bị ngắt trang */
+      for(const k of ["tb","pv","tg","nd","dv","gc"]) if(g(k).trim()) last[k] += "\n" + g(k);
+    }
+  }
+  const out=[]; let skipped=0, prevRaw="";
+  for(const it of items){
+    let raw = it.dateRaw; if(!raw.trim()) raw = prevRaw; prevRaw = raw;
+    const ds = [...raw.matchAll(/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{4}))?/g)];
+    if(!ds.length){ skipped++; continue; }
+    const a=ds[0], b=ds[ds.length-1];
+    const sy = +a[3] || year;
+    const s = new Date(sy, +a[2]-1, +a[1]);
+    let ey = +b[3] || year;
+    let e = new Date(ey, +b[2]-1, +b[1]);
+    if(e < s && !b[3]) e = new Date(ey+1, +b[2]-1, +b[1]);
+    out.push({ tt:it.tt, s:toISO(s), e:toISO(e), tb:it.tb, pv:it.pv, tg:it.tg, nd:it.nd, dv:it.dv, gc:it.gc });
+  }
+  out.sort((x,y)=>x.tt-y.tt);
+  return { title, items:out, skipped };
+}
+
+function isoToDate(iso){ const [y,m,d]=iso.split("-").map(Number); return new Date(y,m-1,d); }
+const fmtDM = iso => { const d=isoToDate(iso); return `${pad(d.getDate())}/${pad(d.getMonth()+1)}`; };
+const fmtDMY = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
+
+function scUnits(s){
+  const tags=[];
+  String(s||"").split(/\r?\n/).map(l=>l.replace(/\s+/g," ").trim()).filter(Boolean).forEach(l=>{
+    const parts = l.split(" ");
+    if(parts.length>1 && parts.every(x=>/^[A-ZĐ]+\d*$/.test(x))) tags.push(...parts); else tags.push(l);
+  });
+  return [...new Set(tags)];
+}
+/* Nội dung công việc: giữ nguyên các dòng/đoạn như trong file Word (chỉ cắt khoảng trắng thừa đầu/cuối dòng) */
+function scContent(s){
+  return String(s||"").replace(/\r\n?/g,"\n");
+}
+/* Nội dung công việc: dòng trùng nhau (kể cả nằm dưới các tiêu đề khác nhau) chỉ lấy 1 lần.
+   Bỏ qua khác biệt về khoảng trắng, chữ hoa/thường, gạch đầu dòng, số thứ tự, dấu câu cuối dòng */
+function scDedup(s){
+  const seen=new Set();
+  return scContent(s).split("\n").filter(l=>{
+    const k = l.normalize("NFC").replace(/\s+/g," ").trim().replace(/^(?:[-–•+*]|\d{1,2}[.)](?=\s)|[a-zđ]\))\s*/i,"").replace(/[\s.;,]+$/,"").toLowerCase();
+    if(!k || /^[-–—_=]+$/.test(k)) return true;   /* giữ dòng trống, dòng gạch ngăn */
+    if(seen.has(k)) return false;
+    seen.add(k); return true;
+  }).join("\n");
+}
+/* Giờ viết dạng 07h30 thay cho 07:30 */
+const hFmt = s => String(s||"").replace(/(\d{1,2})\s*:\s*(\d{2})(?::\d{2})?/g,"$1h$2");
+const scTime = s => String(s||"").split(/\r?\n/).map(l=>l.trim()).filter(Boolean).join(" ")
+  .replace(/(^|\s)(\d{1,2}\/\d{1,2})\)/g,"$1($2)").replace(/\s+/g," ");
+
+/* Số tuần theo lịch năm (ISO 8601): tuần bắt đầu Thứ Hai, tuần 1 là tuần có Thứ Năm đầu tiên của năm */
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const year = t.getUTCFullYear();
+  const week = Math.ceil(((t - Date.UTC(year, 0, 1)) / 864e5 + 1) / 7);
+  return { week, year };
+}
+
+function renderSC(){
+  const list = $("scList"); list.innerHTML="";
+  const w = isoWeek(scSelectedDate() || new Date());
+  $("scSubtitle").textContent = `KẾ HOẠCH SỬA CHỮA, BẢO DƯỠNG LƯỚI ĐIỆN TUẦN ${w.week}/${w.year}`;
+  if(!SC.items.length){
+    list.innerHTML = `<div class="empty">Chưa có dữ liệu kế hoạch sửa chữa, bảo dưỡng lưới điện.</div>`;
+    return;
+  }
+  const d = scSelectedDate();
+  const minS = SC.items.reduce((a,x)=>x.s<a?x.s:a, SC.items[0].s);
+  const maxE = SC.items.reduce((a,x)=>x.e>a?x.e:a, SC.items[0].e);
+  const range = `${fmtDM(minS)} – ${fmtDM(maxE)}`;
+  let body="", count=0, head, badge="";
+  if(!d){
+    head = "Chọn một ngày để xem công tác";
+    body = `<div class="empty">Hãy chọn ngày ở ô “CHỌN NGÀY” để xem công tác.</div>`;
+  } else {
+    const iso = toISO(d);
+    const items = SC.items.filter(x=>x.s<=iso && iso<=x.e)
+      .map((x,i)=>({x,i,k:Math.round((d-isoToDate(x.s))/864e5)+1}))
+      .sort((a,b)=>a.k-b.k || a.i-b.i)   /* mới bắt đầu lên trên, đã làm nhiều ngày xuống dưới */
+      .map(o=>o.x);
+    /* Khung trùng Nội dung công việc với khung phía trên thì ẩn hẳn (khung không có nội dung: chỉ ẩn khi giống hệt) */
+    const same = v => String(v||"").normalize("NFC").replace(/\s+/g," ").trim().toLowerCase();
+    const cards = new Set();
+    for(let i=0;i<items.length;i++){
+      const x=items[i];
+      const id = same(scDedup(x.nd)) || [x.s,x.e,x.tb,x.pv,x.tg,x.dv,x.gc].map(same).join("|");
+      if(cards.has(id)) items.splice(i--,1); else cards.add(id);
+    }
+    count = items.length;
+    head = `Công tác sửa chữa, bảo dưỡng ngày ${fmtDMY(d)}:`;
+    badge = iso===toISO(new Date()) ? '<span class="today">HÔM NAY</span>' : "";
+    body = items.length ? items.map(it=>{
+      const n = Math.round((isoToDate(it.e)-isoToDate(it.s))/864e5)+1;
+      const k = Math.round((d-isoToDate(it.s))/864e5)+1;
+      const dateLbl = n>1 ? `${fmtDM(it.s)} → ${fmtDM(it.e)}` : fmtDM(it.s);
+      const dayBadge = n>1 ? ` <span class="sc-in${k===n||k===1?" last":""}">· ${k===1?"Bắt đầu":k===n?"Ngày cuối":"Đã làm"} ${k}/${n} ngày</span>` : "";
+      const ghiChu = tidy(it.gc);
+      const units = esc(scUnits(it.dv).join(", ")) || "–";
+      return `<div class="sc-item">
+        <div class="sc-top"><span class="tag">📅 ${esc(dateLbl)}${dayBadge}</span></div>
+        <div class="sc-row"><b>⚡ Thiết bị cắt điện:</b><div class="sc-val">${esc(tidy(it.tb)) || "–"}</div></div>
+        <div class="sc-row"><b>📍 Phạm vi công tác:</b><div class="sc-val">${esc(tidy(it.pv)) || "–"}</div></div>
+        <div class="sc-row"><b>📋 Nội dung công việc:</b><div class="sc-val sc-raw">${escRaw(scDedup(it.nd)) || "–"}</div></div>
+        <div class="sc-row"><b>⏱ Thời gian cắt điện:</b><div class="sc-val">${esc(hFmt(scTime(it.tg))) || "–"}</div></div>
+        <div class="sc-row"><b>👥 Đơn vị liên quan:</b><div class="sc-val">${units}</div></div>${ghiChu ? `
+        <div class="sc-row"><b>📝 Ghi chú:</b><div class="sc-val sc-note">${esc(ghiChu)}</div></div>` : ""}
+      </div>`;
+    }).join("") : `<div class="empty">Không có công tác nào trong ngày này${(iso<minS||iso>maxE)?` (kế hoạch chỉ có từ ${range})`:""}.</div>`;
+  }
+  const box = document.createElement("div");
+  box.className = "kqbox c5";
+  box.innerHTML = `<h3>${head}<span class="cnt">${d?count+" công tác":""}</span>${badge}</h3>${body}`;
+  list.appendChild(box);
+}
+
+function scStatusOk(){ setScStatus(""); }
+
+const SC_FILE = "phuongthuc.docx";   /* file dự phòng, cùng thư mục với index.html */
+const SC_GDOC_ID = "14ShtpJA1QJXZlq49R1E-snf5UsQ4lsZ2l1tuzQmDeCc";   /* Google Docs: kế hoạch sửa chữa, bảo dưỡng */
+const SC_GDOC_URL = `https://docs.google.com/document/d/${SC_GDOC_ID}/export?format=docx`;
+async function fetchDocx(url){
+  const res = await fetch(url + (url.includes("?") ? "&" : "?") + "_=" + Date.now(), { cache:"no-store" });
+  if(!res.ok) throw new Error("HTTP "+res.status);
+  const buf = await res.arrayBuffer();
+  const u = new Uint8Array(buf);
+  if(!(u[0]===0x50 && u[1]===0x4b)) throw new Error("không phải file Word (có thể file chưa chia sẻ công khai)");
+  return buf;
+}
+async function loadSC(){
+  setScStatus("Đang tải kế hoạch từ Google Docs…");
+  const sources = [
+    ["Google Docs", SC_GDOC_URL],
+    [SC_FILE, SC_FILE]
+  ];
+  const errs = [];
+  for(const [name, url] of sources){
+    try{
+      const xml = await readDocxXml(await fetchDocx(url));
+      const r = scParse(docxToRows(xml), new Date().getFullYear());
+      if(!r.items.length) throw new Error("không thấy bảng kế hoạch (cần các cột: Ngày, TT, Phạm vi công tác, Thời gian cắt điện, Đơn vị liên quan)");
+      if(name!=="Google Docs" && SC.file==="Google Docs") throw new Error("giữ dữ liệu Google Docs của lần tải trước");
+      SC = { title:r.title, file:name, items:r.items };
+      renderSC(); scStatusOk();
+      if(r.skipped) setScStatus(`Bỏ qua ${r.skipped} dòng không có ngày`);
+      else if(name!=="Google Docs") setScStatus("⚠ KHÔNG đọc được Google Docs nên đang hiện dữ liệu CŨ từ file "+SC_FILE+". Lý do: "+errs.join("; "), true);
+      else setScStatus("");
+      return;
+    }catch(err){ errs.push(name+": "+err.message); }
+  }
+  if(SC.items.length){ setScStatus("Chưa cập nhật được, đang hiện dữ liệu của lần tải trước.\n"+errs.join("\n"), true); return; }
+  renderSC();
+  setScStatus("Không đọc được kế hoạch.\n"+errs.join("\n")+"\nKiểm tra file Google Docs đã chia sẻ \"Bất kỳ ai có đường liên kết\" chưa. Nếu trình duyệt chặn (CORS), cần tải qua máy chủ localhost.", true);
+}
+function scSelectedDate(){
+  const v = $("scDate").value; if(!v) return null;
+  const [y,m,d] = v.split("-").map(Number);
+  return new Date(y,m-1,d);
+}
+$("scDate").value = toISO(new Date());
+["change","input"].forEach(t=>$("scDate").addEventListener(t, renderSC));
+
+renderSC();
+loadSC();
+/* ================= TỰ CẬP NHẬT DỮ LIỆU ================= */
+const REFRESH_MS = 60*1000;   /* 1 phút tải lại một lần */
+let lastRefresh = Date.now(), refreshing = false;
+async function refreshAll(){
+  if(refreshing || Date.now()-lastRefresh < 5000) return;   /* tránh tải dồn dập */
+  refreshing = true; lastRefresh = Date.now();
+  try{ await Promise.allSettled([loadFromGoogle(), loadKQ(), loadSC()]); }
+  finally{ refreshing = false; }
+}
+setInterval(()=>{ if(!document.hidden) refreshAll(); }, REFRESH_MS);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshAll(); });
+</script>
+</body>
+</html>
