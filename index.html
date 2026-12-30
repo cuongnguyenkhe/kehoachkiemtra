@@ -867,7 +867,6 @@ $("scDate").value = toISO(new Date());
 renderSC();
 loadSC();
 /* ================= TỰ CẬP NHẬT DỮ LIỆU ================= */
-const REFRESH_MS = 60*1000;   /* 1 phút tải lại một lần */
 let lastRefresh = Date.now(), refreshing = false;
 async function refreshAll(){
   if(refreshing || Date.now()-lastRefresh < 5000) return;   /* tránh tải dồn dập */
@@ -875,7 +874,6 @@ async function refreshAll(){
   try{ await Promise.allSettled([loadFromGoogle(), loadKQ(), loadSC()]); }
   finally{ refreshing = false; }
 }
-setInterval(()=>{ if(!document.hidden) refreshAll(); }, REFRESH_MS);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshAll(); });
 </script>
 </body>
