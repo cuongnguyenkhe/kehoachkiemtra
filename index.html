@@ -135,6 +135,9 @@
   .sc-val.sc-raw{white-space:pre-wrap}
   @media(max-width:700px){.sc-row{flex-direction:column;gap:2px}.sc-row > b{flex:none}}
 
+  /* Tiêu đề đỏ: bấm để mở file nguồn ở tab mới */
+  a.title-link{text-decoration:none;cursor:pointer}
+  a.title-link:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -149,7 +152,7 @@
   <section class="block">
     <div class="sc-bar">
       <div class="sc-spacer"></div>
-      <div class="resultTitle" id="subtitle" style="justify-content:center;text-align:center"></div>
+      <div class="resultTitle" style="justify-content:center;text-align:center"><a id="subtitle" class="title-link" href="https://docs.google.com/spreadsheets/d/1l1X8PcWLT0mXODl8CagJtGFLemQkuQq_/edit?gid=1786392608#gid=1786392608" target="_blank" rel="noopener noreferrer" title="Mở Google Sheet ở tab mới"></a></div>
       <div class="sc-search">
         <label for="dateInput" class="sc-lbl">CHỌN NGÀY</label>
         <input type="date" id="dateInput">
@@ -168,7 +171,7 @@
   <section class="block">
     <div class="sc-bar">
       <div class="sc-spacer"></div>
-      <div class="resultTitle" id="scSubtitle">PHƯƠNG THỨC</div>
+      <div class="resultTitle" style="justify-content:center;text-align:center"><a id="scSubtitle" class="title-link" href="https://docs.google.com/document/d/14ShtpJA1QJXZlq49R1E-snf5UsQ4lsZ2l1tuzQmDeCc/edit" target="_blank" rel="noopener noreferrer" title="Mở Google Docs ở tab mới">PHƯƠNG THỨC</a></div>
       <div class="sc-search">
         <label for="scDate" class="sc-lbl">CHỌN NGÀY</label>
         <input type="date" id="scDate" title="Chọn ngày">
@@ -180,7 +183,7 @@
 
   <!-- ===== Vùng 2: kết quả công tác ===== -->
   <section class="block">
-    <div class="resultTitle" id="kqSubtitle" style="justify-content:center;text-align:center;background:#fff;padding:14px 24px;border-radius:8px"></div>
+    <div class="resultTitle" style="justify-content:center;text-align:center;background:#fff;padding:14px 24px;border-radius:8px"><a id="kqSubtitle" class="title-link" href="https://docs.google.com/spreadsheets/d/1a7Nzd5QxLmxMDtqEhTDbhu3uq7s6l9gT-NNiM7XwDgY/edit?gid=1602564886#gid=1602564886" target="_blank" rel="noopener noreferrer" title="Mở Google Sheet ở tab mới"></a></div>
     <div class="block-head">
       <span class="desc" id="kqStatus">Đang tải…</span>
     </div>
@@ -303,6 +306,20 @@ function jsonpLoad(url, fmt){
   });
 }
 
+/* Đọc "Tháng .. năm ...." từ từng dòng tiêu đề riêng lẻ.
+   Lý do: khi đọc cả bảng, Google (gviz) bỏ mất chữ nằm trong cột chủ yếu là số. */
+function findPeriod(rows){
+  for(const r of rows){
+    const m = norm(r.join(" ")).replace(/\s+/g," ").match(/thang ?(\d{1,2}) ?(?:nam|\/|-) ?(\d{4})/);
+    if(m && +m[1]>=1 && +m[1]<=12) return { month:+m[1], year:+m[2] };
+  }
+  return null;
+}
+async function loadPeriod(base, g){
+  const reads = [1,2,3,4,5,6,7,8].map(n => jsonpLoad(`${base}/gviz/tq?headers=0${g}&range=A${n}:AZ${n}`, true).catch(()=>[]));
+  return findPeriod((await Promise.all(reads)).flat());
+}
+
 async function loadFromGoogle(){
   const p = parseSheetUrl(DEFAULT_URL);
   if(!p){ setStatus("Link không hợp lệ. Hãy dán link Google Sheet dạng https://docs.google.com/spreadsheets/d/…", true); return; }
@@ -311,16 +328,23 @@ async function loadFromGoogle(){
   const g = p.gid ? `&gid=${p.gid}` : "";
   const base = `https://docs.google.com/spreadsheets/d/${p.id}`;
   const strategies = [
+    ["export CSV",  () => tryFetchCSV(`${base}/export?format=csv${g}&_=${Date.now()}`)],
     ["gviz JSONP",  () => jsonpLoad(`${base}/gviz/tq?headers=0${g}`)],
-    ["gviz CSV",    () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)],
-    ["export CSV",  () => tryFetchCSV(`${base}/export?format=csv${g}`)]
+    ["gviz CSV",    () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)]
   ];
   const errs=[];
+  const periodJob = loadPeriod(base, g);
   for(const [name,fn] of strategies){
     try{
       const rows = await fn();
       const d = buildData(rows);
-      if(d.tba.length){ DATA = d; setStatus(""); render(); return; }
+      const period = (await periodJob) || findPeriod(rows.slice(0,12));
+      if(d.tba.length){
+        if(period) Object.assign(d, period);
+        DATA = d; autoDate(); render();
+        setStatus(period ? "" : `Không đọc được dòng "Tháng … năm …" trong sheet, đang tạm coi là tháng ${d.month}/${d.year}.`, !period);
+        return;
+      }
       errs.push(`${name}: đọc được ${rows.length} dòng nhưng không thấy dòng Tháng/Ngày/Đêm`);
     }catch(e){ errs.push(`${name}: ${e.message}`); }
   }
@@ -339,11 +363,20 @@ function selectedIndex(){
   return (idx>=0 && idx<DAYS) ? idx : -1;
 }
 
+/* Nếu người dùng chưa tự chọn ngày: lấy hôm nay, hoặc ngày 01 của tháng trong sheet khi hôm nay nằm ngoài tháng đó */
+let userPickedDate = false;
+function autoDate(){
+  if(userPickedDate) return;
+  const now = new Date();
+  const inSheet = now.getFullYear()===DATA.year && now.getMonth()+1===DATA.month;
+  $("dateInput").value = toISO(inSheet ? now : new Date(DATA.year, DATA.month-1, 1));
+}
+
 function render(){
   const idx = selectedIndex();
   const d = selectedDate();
   const isToday = d && toISO(d)===toISO(new Date());
-  $("subtitle").innerHTML = `KẾ HOẠCH KIỂM TRA TBA 110/220KV THÁNG ${DATA.month}/${DATA.year}`;
+  $("subtitle").innerHTML = `KẾ HOẠCH KIỂM TRA TBA 110/220KV THÁNG ${d ? d.getMonth()+1 : DATA.month}/${d ? d.getFullYear() : DATA.year}`;
 
   const fmtNgay = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
   $("resultTitle").innerHTML = d
@@ -365,7 +398,7 @@ function render(){
     const box=document.createElement("div"); box.className="sbox "+k;
     let body="";
     if(idx<0){
-      body = `<div class="empty">Ngày đã chọn nằm ngoài phạm vi kế hoạch trong sheet, hoặc chưa chọn ngày.</div>`;
+      body = `<div class="empty">Sheet hiện chỉ có kế hoạch tháng ${DATA.month}/${DATA.year}. Hãy chọn ngày trong tháng này.</div>`;
     } else {
       const teams=Object.keys(sum[k]).sort((a,b)=>a.localeCompare(b,"vi",{numeric:true}));
       body = teams.length
@@ -378,7 +411,7 @@ function render(){
 }
 
 $("dateInput").value = toISO(new Date());
-$("dateInput").onchange = render;
+$("dateInput").onchange = ()=>{ userPickedDate = true; render(); };
 
 loadFromGoogle();
 
@@ -526,9 +559,9 @@ async function loadKQ(){
   const g = p.gid ? `&gid=${p.gid}` : "";
   const base = `https://docs.google.com/spreadsheets/d/${p.id}`;
   const strategies = [
+    ["export CSV", () => tryFetchCSV(`${base}/export?format=csv${g}&_=${Date.now()}`)],
     ["gviz JSONP", () => jsonpLoad(`${base}/gviz/tq?headers=0${g}`, true)],
-    ["gviz CSV",   () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)],
-    ["export CSV", () => tryFetchCSV(`${base}/export?format=csv${g}`)]
+    ["gviz CSV",   () => tryFetchCSV(`${base}/gviz/tq?tqx=out:csv&headers=0${g}`)]
   ];
   const errs=[];
   for(const [name,fn] of strategies){
@@ -810,6 +843,7 @@ async function loadSC(){
       const xml = await readDocxXml(await fetchDocx(url));
       const r = scParse(docxToRows(xml), new Date().getFullYear());
       if(!r.items.length) throw new Error("không thấy bảng kế hoạch (cần các cột: Ngày, TT, Phạm vi công tác, Thời gian cắt điện, Đơn vị liên quan)");
+      if(name!=="Google Docs" && SC.file==="Google Docs") throw new Error("giữ dữ liệu Google Docs của lần tải trước");
       SC = { title:r.title, file:name, items:r.items };
       renderSC(); scStatusOk();
       if(r.skipped) setScStatus(`Bỏ qua ${r.skipped} dòng không có ngày`);
@@ -818,7 +852,8 @@ async function loadSC(){
       return;
     }catch(err){ errs.push(name+": "+err.message); }
   }
-  SC = { title:"", file:"", items:[] }; renderSC();
+  if(SC.items.length){ setScStatus("Chưa cập nhật được, đang hiện dữ liệu của lần tải trước.\n"+errs.join("\n"), true); return; }
+  renderSC();
   setScStatus("Không đọc được kế hoạch.\n"+errs.join("\n")+"\nKiểm tra file Google Docs đã chia sẻ \"Bất kỳ ai có đường liên kết\" chưa. Nếu trình duyệt chặn (CORS), cần tải qua máy chủ localhost.", true);
 }
 function scSelectedDate(){
@@ -831,6 +866,17 @@ $("scDate").value = toISO(new Date());
 
 renderSC();
 loadSC();
+/* ================= TỰ CẬP NHẬT DỮ LIỆU ================= */
+const REFRESH_MS = 60*1000;   /* 1 phút tải lại một lần */
+let lastRefresh = Date.now(), refreshing = false;
+async function refreshAll(){
+  if(refreshing || Date.now()-lastRefresh < 5000) return;   /* tránh tải dồn dập */
+  refreshing = true; lastRefresh = Date.now();
+  try{ await Promise.allSettled([loadFromGoogle(), loadKQ(), loadSC()]); }
+  finally{ refreshing = false; }
+}
+setInterval(()=>{ if(!document.hidden) refreshAll(); }, REFRESH_MS);
+document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshAll(); });
 </script>
 </body>
 </html>
