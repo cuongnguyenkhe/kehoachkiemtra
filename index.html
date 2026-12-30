@@ -645,11 +645,12 @@ function docxToRows(xml){
       const rows=[];
       for(const tr of n.children){
         if(tr.localName!=="tr") continue;
-        const cells=[];
+        const cells=[]; cells.auto=new Set();
         for(const tc of tr.children){
           if(tc.localName!=="tc") continue;
           const lines=[];
           for(const p of tc.children) if(p.localName==="p") lines.push(wParaText(p));
+          if(tc.getElementsByTagNameNS(W_NS,"numPr").length) cells.auto.add(cells.length);
           cells.push(lines.join("\n"));
           const gs = tc.getElementsByTagNameNS(W_NS,"gridSpan")[0];
           const span = gs ? (+gs.getAttributeNS(W_NS,"val")||1) : 1;
@@ -664,9 +665,12 @@ function docxToRows(xml){
 }
 
 /* Bảng -> danh sách công tác; mỗi công tác có khoảng ngày s..e (ISO) */
-function scParse({paras, tables}, fallbackYear){
-  const normAll = norm(paras.join(" "));
-  let year = +((normAll.match(/tuan\s*\d+\s*[\/.\-]\s*(\d{4})/)||normAll.match(/nam\s*(\d{4})/)||[])[1]) || fallbackYear;
+/* Ngày chỉ ghi "05/01": chọn năm sao cho ngày đó gần hôm nay nhất (cuối tháng 12 thì 05/01 là của năm sau) */
+function nearestDate(day, month, ref){
+  return [-1,0,1].map(k=>new Date(ref.getFullYear()+k, month-1, day))
+    .reduce((a,b)=>Math.abs(b-ref)<Math.abs(a-ref)?b:a);
+}
+function scParse({paras, tables}, today){
   let title="";
   for(const p of paras){
     const n = norm(p);
@@ -695,8 +699,9 @@ function scParse({paras, tables}, fallbackYear){
     const c = col || def;
     const g = k => String(row[c[k]]??"");
     const tt = (g("tt").match(/^\s*(\d+)/)||[])[1];
-    if(tt){
-      last = { tt:+tt, dateRaw:g("ngay"), tb:g("tb"), pv:g("pv"), tg:g("tg"), nd:g("nd"), dv:g("dv"), gc:g("gc") };
+    /* công tác mới: có số TT, TT đánh số tự động, hoặc cột Ngày có ghi ngày */
+    if(tt || row.auto?.has(c.tt) || /\d{1,2}\s*\/\s*\d{1,2}/.test(g("ngay"))){
+      last = { tt:tt ? +tt : items.length+1, dateRaw:g("ngay"), tb:g("tb"), pv:g("pv"), tg:g("tg"), nd:g("nd"), dv:g("dv"), gc:g("gc") };
       items.push(last);
     } else if(last && row.some(x=>String(x).trim())){
       /* hàng nối tiếp do bảng bị ngắt trang */
@@ -709,11 +714,9 @@ function scParse({paras, tables}, fallbackYear){
     const ds = [...raw.matchAll(/(\d{1,2})\s*\/\s*(\d{1,2})(?:\s*\/\s*(\d{4}))?/g)];
     if(!ds.length){ skipped++; continue; }
     const a=ds[0], b=ds[ds.length-1];
-    const sy = +a[3] || year;
-    const s = new Date(sy, +a[2]-1, +a[1]);
-    let ey = +b[3] || year;
-    let e = new Date(ey, +b[2]-1, +b[1]);
-    if(e < s && !b[3]) e = new Date(ey+1, +b[2]-1, +b[1]);
+    let s = a[3] ? new Date(+a[3], +a[2]-1, +a[1]) : nearestDate(+a[1], +a[2], today);
+    let e = b[3] ? new Date(+b[3], +b[2]-1, +b[1]) : new Date(s.getFullYear(), +b[2]-1, +b[1]);
+    if(e < s && !b[3]) e = new Date(s.getFullYear()+1, +b[2]-1, +b[1]);   /* 30/12 → 02/01 */
     out.push({ tt:it.tt, s:toISO(s), e:toISO(e), tb:it.tb, pv:it.pv, tg:it.tg, nd:it.nd, dv:it.dv, gc:it.gc });
   }
   out.sort((x,y)=>x.tt-y.tt);
@@ -841,14 +844,14 @@ async function loadSC(){
   for(const [name, url] of sources){
     try{
       const xml = await readDocxXml(await fetchDocx(url));
-      const r = scParse(docxToRows(xml), new Date().getFullYear());
+      const r = scParse(docxToRows(xml), new Date());
       if(!r.items.length) throw new Error("không thấy bảng kế hoạch (cần các cột: Ngày, TT, Phạm vi công tác, Thời gian cắt điện, Đơn vị liên quan)");
       if(name!=="Google Docs" && SC.file==="Google Docs") throw new Error("giữ dữ liệu Google Docs của lần tải trước");
       SC = { title:r.title, file:name, items:r.items };
       renderSC(); scStatusOk();
-      if(r.skipped) setScStatus(`Bỏ qua ${r.skipped} dòng không có ngày`);
-      else if(name!=="Google Docs") setScStatus("⚠ KHÔNG đọc được Google Docs nên đang hiện dữ liệu CŨ từ file "+SC_FILE+". Lý do: "+errs.join("; "), true);
-      else setScStatus("");
+      const info = `Đã đọc ${r.items.length} công tác, từ ngày ${fmtDMY(isoToDate(r.items.reduce((a,x)=>x.s<a?x.s:a, r.items[0].s)))} đến ${fmtDMY(isoToDate(r.items.reduce((a,x)=>x.e>a?x.e:a, r.items[0].e)))}` + (r.skipped ? `, bỏ qua ${r.skipped} dòng không có ngày` : "");
+      if(name!=="Google Docs") setScStatus("⚠ KHÔNG đọc được Google Docs nên đang hiện dữ liệu CŨ từ file "+SC_FILE+". Lý do: "+errs.join("; "), true);
+      else setScStatus(info);
       return;
     }catch(err){ errs.push(name+": "+err.message); }
   }
