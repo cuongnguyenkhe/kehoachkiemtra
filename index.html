@@ -115,6 +115,8 @@
   .kqbox.tbaframe .block-head h2{font-size:14.5px;color:var(--c)}
   .kqbox.tbaframe .sbox{background:#fafbff;border:1px solid var(--line);border-left:3px solid var(--bc,#3a6ff7);border-radius:8px;padding:10px 12px;box-shadow:none}
   .kqbox.tbaframe .sbox.thang{--bc:var(--thang)} .kqbox.tbaframe .sbox.ngay{--bc:var(--ngay)} .kqbox.tbaframe .sbox.dem{--bc:var(--dem)}
+  #resultTitle{flex-wrap:wrap}
+  #resultTitle .total{color:#dc2626}
   .kqbox.c5{--c:#3a6ff7}
   .sc-bar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;padding:14px 24px;border-radius:8px}
   .sc-search button{white-space:nowrap}
@@ -393,6 +395,12 @@ function render(){
     }
   }
   const count = k => Object.values(sum[k]).reduce((a,b)=>a+b.length,0);
+
+  /* Tổng số TBA trong ngày trên tiêu đề: TBA có ở nhiều module (Tháng/Ngày/Đêm) chỉ đếm 1 lần */
+  if(idx>=0){
+    const total = DATA.tba.filter(t=>t.thang[idx]||t.ngay[idx]||t.dem[idx]).length;
+    $("resultTitle").insertAdjacentHTML("beforeend", `<span class="total">Tổng: ${total} TBA</span>`);
+  }
 
   const sm = $("summary"); sm.innerHTML="";
   for(const k of ["thang","ngay","dem"]){
