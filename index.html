@@ -383,7 +383,7 @@ function render(){
 
   const fmtNgay = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
   $("resultTitle").innerHTML = d
-    ? `Kế hoạch kiểm tra TBA 110/220kV ngày ${fmtNgay(d)} ${isToday?'<span class="today">HÔM NAY</span>':''}`
+    ? `Kế hoạch kiểm tra TBA 110/220kV ngày ${fmtNgay(d)}${idx>=0?':':''} ${isToday?'<span class="today">HÔM NAY</span>':''}`
     : "Chọn một ngày để lọc";
 
   const sum = { thang:{}, ngay:{}, dem:{} };
@@ -399,7 +399,8 @@ function render(){
   /* Tổng số TBA trong ngày trên tiêu đề: TBA có ở nhiều module (Tháng/Ngày/Đêm) chỉ đếm 1 lần */
   if(idx>=0){
     const total = DATA.tba.filter(t=>t.thang[idx]||t.ngay[idx]||t.dem[idx]).length;
-    $("resultTitle").insertAdjacentHTML("beforeend", `<span class="total">Tổng: ${total} TBA</span>`);
+    const html = `<span class="total">${total} TBA</span>`, badge = $("resultTitle").querySelector(".today");
+    badge ? badge.insertAdjacentHTML("beforebegin", html) : $("resultTitle").insertAdjacentHTML("beforeend", html);
   }
 
   const sm = $("summary"); sm.innerHTML="";
