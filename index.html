@@ -115,13 +115,8 @@
   .kqbox.tbaframe .block-head h2{font-size:14.5px;color:var(--c)}
   .kqbox.tbaframe .sbox{background:#fafbff;border:1px solid var(--line);border-left:3px solid var(--bc,#3a6ff7);border-radius:8px;padding:10px 12px;box-shadow:none}
   .kqbox.tbaframe .sbox.thang{--bc:var(--thang)} .kqbox.tbaframe .sbox.ngay{--bc:var(--ngay)} .kqbox.tbaframe .sbox.dem{--bc:var(--dem)}
-  /* Tiêu đề kế hoạch kiểm tra: luôn nằm trên 1 dòng (cỡ chữ tự co ở hàm fitTitle) */
-  #resultTitle{flex:0 0 100%;min-width:0;flex-wrap:nowrap;white-space:nowrap}
-  @media(max-width:700px){
-    #resultTitle{gap:.3em}
-    #resultTitle .today{font-size:.75em;padding:.2em .5em}
-  }
   #resultTitle .total{color:#dc2626}
+  #resultTitle .total,.kqbox.c5 > h3 .cnt,.today{white-space:nowrap}
   .kqbox.c5{--c:#3a6ff7}
   .sc-bar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff;padding:14px 24px;border-radius:8px}
   .sc-search button{white-space:nowrap}
@@ -380,15 +375,6 @@ function autoDate(){
   $("dateInput").value = toISO(inSheet ? now : new Date(DATA.year, DATA.month-1, 1));
 }
 
-/* Thu nhỏ cỡ chữ tiêu đề cho vừa 1 dòng trên màn hình hẹp */
-function fitTitle(){
-  const h = $("resultTitle");
-  h.style.fontSize = "";
-  let size = parseFloat(getComputedStyle(h).fontSize);
-  while(h.scrollWidth > h.clientWidth && size > 7){ size -= .25; h.style.fontSize = size+"px"; }
-}
-window.addEventListener("resize", fitTitle);
-
 function render(){
   const idx = selectedIndex();
   const d = selectedDate();
@@ -432,7 +418,6 @@ function render(){
     box.innerHTML = `<h3>${LABEL[k]}:<span class="cnt">${idx<0?"–":count(k)} TBA</span></h3>${body}`;
     sm.appendChild(box);
   }
-  fitTitle();
 }
 
 $("dateInput").value = toISO(new Date());
