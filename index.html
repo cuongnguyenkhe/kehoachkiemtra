@@ -138,6 +138,7 @@
   /* Tiêu đề đỏ: bấm để mở file nguồn ở tab mới */
   a.title-link{text-decoration:none;cursor:pointer}
   a.title-link:hover{text-decoration:underline}
+  .block-head:has(> #scStatus:empty){display:none}
 </style>
 </head>
 <body>
@@ -849,9 +850,8 @@ async function loadSC(){
       if(name!=="Google Docs" && SC.file==="Google Docs") throw new Error("giữ dữ liệu Google Docs của lần tải trước");
       SC = { title:r.title, file:name, items:r.items };
       renderSC(); scStatusOk();
-      const info = `Đã đọc ${r.items.length} công tác, từ ngày ${fmtDMY(isoToDate(r.items.reduce((a,x)=>x.s<a?x.s:a, r.items[0].s)))} đến ${fmtDMY(isoToDate(r.items.reduce((a,x)=>x.e>a?x.e:a, r.items[0].e)))}` + (r.skipped ? `, bỏ qua ${r.skipped} dòng không có ngày` : "");
       if(name!=="Google Docs") setScStatus("⚠ KHÔNG đọc được Google Docs nên đang hiện dữ liệu CŨ từ file "+SC_FILE+". Lý do: "+errs.join("; "), true);
-      else setScStatus(info);
+      else setScStatus("");
       return;
     }catch(err){ errs.push(name+": "+err.message); }
   }
@@ -869,8 +869,7 @@ $("scDate").value = toISO(new Date());
 
 renderSC();
 loadSC();
-/* ================= TỰ CẬP NHẬT DỮ LIỆU ================= */
-const REFRESH_MS = 60*1000;   /* 1 phút tải lại một lần */
+/* ================= TỰ CẬP NHẬT DỮ LIỆU KHI QUAY LẠI TAB ================= */
 let lastRefresh = Date.now(), refreshing = false;
 async function refreshAll(){
   if(refreshing || Date.now()-lastRefresh < 5000) return;   /* tránh tải dồn dập */
@@ -878,7 +877,6 @@ async function refreshAll(){
   try{ await Promise.allSettled([loadFromGoogle(), loadKQ(), loadSC()]); }
   finally{ refreshing = false; }
 }
-setInterval(()=>{ if(!document.hidden) refreshAll(); }, REFRESH_MS);
 document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refreshAll(); });
 </script>
 </body>
